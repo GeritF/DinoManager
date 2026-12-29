@@ -1,91 +1,91 @@
-# DinoManager – Gamedesign
+# DinoManager - Gamedesign
 
 ## 1. Spielkonzept
 
-**DinoManager** ist eine 2D-Parkmanagement-Simulation mit Idle-, Incremental- und RPG-Elementen. Im Mittelpunkt stehen die Erforschung und Haltung prähistorischer Tiere sowie der Aufbau einer wissenschaftlich orientierten Pflanzen- und Tierwelt.
+**DinoManager** ist eine 2D-Parkmanagement-Simulation mit Idle-, Incremental- und RPG-Elementen. Im Mittelpunkt stehen die Erforschung und Haltung prae historischer Tiere sowie der Aufbau einer wissenschaftlich orientierten Pflanzen- und Tierwelt.
 
-Der Park ist neu eröffnet. Die spielende Person wurde mit seiner Verwaltung und Weiterentwicklung beauftragt. Die grundlegende Infrastruktur und die ersten Gebäude sind bereits vorhanden; der Park steht jedoch noch am Anfang seiner Entwicklung.
+Der Park ist neu eroeffnet. Die spielende Person wurde mit seiner Verwaltung und Weiterentwicklung beauftragt. Die grundlegende Infrastruktur und die ersten Gebaeude sind bereits vorhanden; der Park steht jedoch noch am Anfang seiner Entwicklung.
 
-Das Spiel ist offline spielbar und bietet Fortschritt während des aktiven Spiels sowie Offline-Fortschritt.
+Das Spiel ist offline spielbar und bietet Fortschritt waehrend des aktiven Spiels sowie Offline-Fortschritt.
 
-## 2. Zielgruppe und Tonalität
+## 2. Zielgruppe und Tonalitaet
 
 - Zielgruppe: junge Erwachsene.
-- Die Darstellung prähistorischer Tiere und Pflanzen orientiert sich an wissenschaftlich plausiblen Rekonstruktionen.
-- Tiere werden als Tiere dargestellt, nicht als vermenschlichte oder komödiantische Figuren.
+- Die Darstellung praehistorischer Tiere und Pflanzen orientiert sich an wissenschaftlich plausiblen Rekonstruktionen.
+- Tiere werden als Tiere dargestellt, nicht als vermenschlichte oder komoe diantische Figuren.
 - Humor kommt gelegentlich in internen Mitteilungen, Personalnachrichten und Unternehmenskommunikation vor.
-- Der Humor ist trocken und richtet sich an menschliche Mitarbeiter oder organisatorische Abläufe.
-- Die Spielwelt und ihre Präsentation werden eigenständig entwickelt. Es werden keine erkennbaren Handlungs-, Design- oder Präsentationsmuster bekannter Dinosaurier-Franchises übernommen.
+- Der Humor ist trocken und richtet sich an menschliche Mitarbeiter oder organisatorische Ablaeufe.
+- Die Spielwelt und ihre Praesentation werden eigenstaendig entwickelt. Es werden keine erkennbaren Handlungs-, Design- oder Praesentationsmuster bekannter Dinosaurier-Franchises uebernommen.
 
 ## 3. Grafik und Darstellung
 
 - 2D-Pixel-Art mit realistischer, wissenschaftlich orientierter Bildsprache.
 - Einheitliche Perspektive, Beleuchtung, Farbpalette und Proportionen.
-- Die Grafik soll performant und mit überschaubarem Produktionsaufwand umsetzbar sein.
-- Für den ersten Prototyp sind einfache Platzhaltergrafiken ausreichend.
-- Hochwertigere Tier-, Pflanzen- und Gebäudesprites können schrittweise ergänzt werden.
-- Die Tiere sollen sich in Körperform, Größe und Silhouette klar unterscheiden.
+- Die Grafik soll performant und mit ueberschaubarem Produktionsaufwand umsetzbar sein.
+- Fuer den ersten Prototyp sind einfache Platzhaltergrafiken ausreichend.
+- Hochwertigere Tier-, Pflanzen- und Gebaeudesprites koennen schrittweise ergaenzt werden.
+- Die Tiere sollen sich in Koerperform, Groesse und Silhouette klar unterscheiden.
 
-## 4. Parkübersicht und Gebäude
+## 4. Parkuebersicht und Gebaeude
 
-Der Park wird als zentrale, feste Übersicht dargestellt. Gebäude und Gehege haben vorgegebene Positionen. Es gibt keine freie Platzierung von Gebäuden.
+Der Park wird als zentrale, feste Uebersicht dargestellt. Gebaeude und Gehege haben vorgegebene Positionen. Es gibt keine freie Platzierung von Gebaeuden.
 
-Ein Klick auf ein Gebäude öffnet dessen Verwaltungsoberfläche. Dort werden unter anderem die zugewiesenen Mitarbeiter, ihre Tätigkeiten und die gebäudespezifischen Werte angezeigt.
+Ein Klick auf ein Gebaeude oeffnet dessen Verwaltungsoberflaeche. Dort werden unter anderem die zugewiesenen Mitarbeiter, ihre Taetigkeiten und die gebaeudespezifischen Werte angezeigt.
 
-Es gibt genau fünf Gebäudetypen:
+Es gibt genau fuenf Gebaeudetypen:
 
 1. Verwaltung
 2. Pflegestation
 3. Forschungsstation
-4. Parkfläche
+4. Parkflaeche
 5. Gastronomie
 
-Die ersten vier Gebäude sind von Spielbeginn an vorhanden und starten auf Stufe 1. Die Gastronomie wird erst freigeschaltet, wenn alle anderen vier Gebäude mindestens Stufe 2 erreicht haben.
+Die ersten vier Gebaeude sind von Spielbeginn an vorhanden und starten auf Stufe 1. Die Gastronomie wird erst freigeschaltet, wenn alle anderen vier Gebaeude mindestens Stufe 2 erreicht haben.
 
-Die Parkfläche umfasst die Gehege und Treibhäuser. Treibhäuser sind keine eigenen Gebäude, sondern Bestandteile der Parkfläche. Die Pflegestation besitzt zusätzlich ein kleines integriertes Treibhaus für die anfängliche Versorgung der ersten Pflanzenfresser.
+Die Parkflaeche umfasst die Gehege und Treibhaeuser. Treibhaeuser sind keine eigenen Gebaeude, sondern Bestandteile der Parkflaeche. Die Pflegestation besitzt zusaetzlich ein kleines integriertes Treibhaus fuer die anfaengliche Versorgung der ersten Pflanzenfresser.
 
-Die Parkfläche nimmt den größten Teil der sichtbaren Parkübersicht ein. Wege und freie Flächen bleiben Bestandteil des festen Layouts.
+Die Parkflaeche nimmt den groessten Teil der sichtbaren Parkuebersicht ein. Wege und freie Flaechen bleiben Bestandteil des festen Layouts.
 
 ## 5. Spielschleife und Fortschritt
 
 Der grundlegende Spielfortschritt entsteht durch das Zusammenspiel aus:
 
 - Mitarbeiter einstellen und entwickeln,
-- Mitarbeiter Gebäuden und Tätigkeiten zuweisen,
+- Mitarbeiter Gebaeuden und Taetigkeiten zuweisen,
 - Arten erforschen,
-- passende Gehege und Treibhäuser freischalten,
+- passende Gehege und Treibhaeuser freischalten,
 - Tiere und Pflanzen in den Park aufnehmen,
 - Besucher anziehen und Eintrittseinnahmen erzielen,
-- Gebäude ausbauen,
+- Gebaeude ausbauen,
 - weitere Forschungs- und Entwicklungsziele erreichen.
 
-Jede Tier- und Pflanzenart ist ein eigenes Forschungsprojekt. Mehrere Arten können gleichzeitig erforscht werden, wenn jeweils ein geeigneter Mitarbeiter für das Projekt verfügbar ist.
+Jede Tier- und Pflanzenart ist ein eigenes Forschungsprojekt. Mehrere Arten koennen gleichzeitig erforscht werden, wenn jeweils ein geeigneter Mitarbeiter fuer das Projekt verfuegbar ist.
 
-Der Park wächst über zehn Ausbaustufen. Die zehnte Stufe stellt einen bedeutenden langfristigen Fortschritt dar.
+Der Park waechst ueber zehn Ausbaustufen. Die zehnte Stufe stellt einen bedeutenden langfristigen Fortschritt dar.
 
 ## 6. Mitarbeiter als Entwicklungssystem
 
 Alle Mitarbeiter beginnen mit denselben grundlegenden Voraussetzungen. Es gibt keine fest zugewiesenen Mitarbeiterklassen.
 
-Fähigkeiten entwickeln sich durch die tatsächlich ausgeführte Arbeit. Mitarbeiter besitzen sowohl ein allgemeines Level als auch tätigkeitsbezogene Fähigkeiten.
+Faehigkeiten entwickeln sich durch die tatsaechlich ausgefuehrte Arbeit. Mitarbeiter besitzen sowohl ein allgemeines Level als auch taetigkeitsbezogene Faehigkeiten.
 
-Die spielende Person entscheidet, welche Tätigkeit ein Mitarbeiter innerhalb seines Gebäudes ausführt. Erfahrungspunkte erhält er ausschließlich für die Fähigkeit, die zu dieser Tätigkeit gehört.
+Die spielende Person entscheidet, welche Taetigkeit ein Mitarbeiter innerhalb seines Gebaeudes ausfuehrt. Erfahrungspunkte erhaelt er ausschliesslich fuer die Faehigkeit, die zu dieser Taetigkeit gehoert.
 
-Mitarbeiter können krank werden und dadurch zeitweise ausfallen. Sie verlassen den Park jedoch nicht dauerhaft. Es gibt weder Kündigungen noch Ruhestand oder endgültigen Personalverlust.
+Mitarbeiter koennen krank werden und dadurch zeitweise ausfallen. Sie verlassen den Park jedoch nicht dauerhaft. Es gibt weder Kuendigungen noch Ruhestand oder endgueltigen Personalverlust.
 
-Die konkreten Regeln für Personalbindung, Tätigkeiten, Erfahrung und Krankheit stehen in `Spielmechaniken.md`.
+Die konkreten Regeln fuer Personalbindung, Taetigkeiten, Erfahrung und Krankheit stehen in `Spielmechaniken.md`.
 
 ## 7. Besucher und Parkwirtschaft
 
 Besucher werden abstrakt dargestellt. Es gibt keine einzeln sichtbaren Besucherfiguren und keine individuelle Aufenthaltsdauer.
 
-Besucher zahlen beim Betreten des Parks den zu diesem Zeitpunkt geltenden Eintrittspreis. Der Eintrittspreis kann sich durch neue Tier- und Pflanzenarten sowie durch die Gastronomie erhöhen.
+Besucher zahlen beim Betreten des Parks den zu diesem Zeitpunkt geltenden Eintrittspreis. Der Eintrittspreis kann sich durch neue Tier- und Pflanzenarten sowie durch die Gastronomie erhoehen.
 
-Die Verwaltung ist für den Besuchereintritt erforderlich. Die Sauberkeit des Parks ist eine weitere Voraussetzung für den kontinuierlichen Besucherstrom.
+Die Verwaltung ist fuer den Besuchereintritt erforderlich. Die Sauberkeit des Parks ist eine weitere Voraussetzung fuer den kontinuierlichen Besucherstrom.
 
-Die Gastronomie erhöht den Eintrittspreis. Sie erzeugt keine separaten Einnahmen aus dem Verkauf von Speisen oder Getränken.
+Die Gastronomie erhoeht den Eintrittspreis. Sie erzeugt keine separaten Einnahmen aus dem Verkauf von Speisen oder Getraenken.
 
-Die genauen Berechnungen für Besucher, Sauberkeit und Einnahmen stehen in `Spielmechaniken.md`.
+Die genauen Berechnungen fuer Besucher, Sauberkeit und Einnahmen stehen in `Spielmechaniken.md`.
 
 ## 8. Langfristige Motivation
 
@@ -94,16 +94,16 @@ Erfolge und Meilensteine bilden ein wichtiges langfristiges Fortschrittssystem.
 Beispiele:
 
 - eine bestimmte Anzahl von Arten erforschen,
-- bestimmte Artengruppen vervollständigen,
+- bestimmte Artengruppen vervollstaendigen,
 - eine bestimmte Anzahl von Pflanzen erforschen,
 - Mitarbeiter auf hohe Level entwickeln,
 - bestimmte Einnahmen oder Besucherzahlen erreichen.
 
-Erfolge werden zunächst auf einer eigenen Übersichtsseite angezeigt. Freischaltungen oder Belohnungen durch Erfolge sind für die erste Version nicht vorgesehen.
+Erfolge werden zunaechst auf einer eigenen Uebersichtsseite angezeigt. Freischaltungen oder Belohnungen durch Erfolge sind fuer die erste Version nicht vorgesehen.
 
-## 9. Erzählweise
+## 9. Erzaehlweise
 
-Die Geschichte wird überwiegend über kurze Texte vermittelt, beispielsweise:
+Die Geschichte wird ueberwiegend ueber kurze Texte vermittelt, beispielsweise:
 
 - interne Mitteilungen,
 - Forschungsberichte,
@@ -111,14 +111,14 @@ Die Geschichte wird überwiegend über kurze Texte vermittelt, beispielsweise:
 - organisatorische Hinweise,
 - Nachrichten zu erreichten Meilensteinen.
 
-Lange Zwischensequenzen und umfangreiche Dialoge sind nicht vorgesehen. Die Texte sollen die Spielwelt ergänzen, ohne den Spielfluss zu unterbrechen.
+Lange Zwischensequenzen und umfangreiche Dialoge sind nicht vorgesehen. Die Texte sollen die Spielwelt ergaenzen, ohne den Spielfluss zu unterbrechen.
 
 ## 10. Technische Grundlage
 
 - Engine: Godot 4
 - Programmiersprache: GDScript
 - Zielplattformen: Linux, Windows und Android
-- Renderer: Compatibility, vorbehaltlich abschließender Prüfung auf den Zielgeräten
-- Spielstände werden über Godots `user://`-Pfad gespeichert, damit die plattformgerechte Speicherung auf den jeweiligen Systemen erfolgt.
-- Das Projekt soll quelloffen auf GitHub veröffentlicht werden.
-- Die Entwicklung soll ohne kostenpflichtige Werkzeuge oder Dienste möglich sein.
+- Renderer: Compatibility, vorbehaltlich abschliessender Pruefung auf den Zielgeraeten
+- Spielstaende werden ueber Godots `user://`-Pfad gespeichert, damit die plattformgerechte Speicherung auf den jeweiligen Systemen erfolgt.
+- Das Projekt soll quelloffen auf GitHub veroeffentlicht werden.
+- Die Entwicklung soll ohne kostenpflichtige Werkzeuge oder Dienste moeglich sein.
