@@ -128,7 +128,7 @@ Dieses Dokument enthält offene Entscheidungen, Implementierungsaufgaben und Bal
 
 ## 8. Forschung und Arten
 
-- [ ] Arten- und Forschungsdaten aus `Arten.md` als Datenstruktur umsetzen.
+- [ ] Arten- und Forschungsdaten aus `arten.md` als Datenstruktur umsetzen.
 - [ ] Jede Art als eigenstaendiges Forschungsprojekt implementieren.
 - [ ] Mehrere parallele Forschungsprojekte ermoeglichen.
 - [ ] Genau einen Mitarbeiter pro Forschungsprojekt voraussetzen.
@@ -143,7 +143,7 @@ Dieses Dokument enthält offene Entscheidungen, Implementierungsaufgaben und Bal
 
 ## 9. Arten, Gehege und Treibhäuser
 
-- [ ] Artenliste aus `Arten.md` fachlich ueberpruefen.
+- [ ] Artenliste aus `arten.md` fachlich ueberpruefen.
 - [ ] Geologische Zuordnung der Tierarten ueberpruefen.
 - [ ] Geologische Zuordnung der Pflanzenarten ueberpruefen.
 - [ ] Pruefen, ob die doppelte Verwendung von Nilssonia beibehalten wird.

@@ -74,6 +74,12 @@ Beispiele:
 - Globale Autoloads werden nur eingesetzt, wenn ein zentraler Zugriff tatsaechlich erforderlich ist.
 - Neue Funktionen sollen die bestehende Projektstruktur beruecksichtigen.
 - Unnoetige Abhaengigkeiten und vorzeitige Verallgemeinerungen werden vermieden.
+- Benutzeroberflaechen muessen unterschiedliche Bildschirm- und Fenstergroessen sowie Seitenverhaeltnisse unterstuetzen.
+- Fuer flexible Layouts sollen Godot-Container, Anker und geeignete Layoutmechanismen verwendet werden.
+- Feste Bildschirmkoordinaten und unnoetig starre Groessenangaben sind zu vermeiden.
+- Die Benutzeroberflaeche darf nicht von einer bestimmten internen Aufloesung ausgehen.
+- Pixelgrafiken sollen moeglichst scharf und ohne Verzerrungen dargestellt werden.
+- PC- und Mobilansichten duerfen bei Bedarf unterschiedliche Layouts verwenden, sollen aber dieselben grundlegenden Spielfunktionen bereitstellen.
 
 ## 8. Tests
 

@@ -1,6 +1,6 @@
 # DinoManager - Spielmechaniken
 
-Dieses Dokument beschreibt die allgemeinen Spielregeln und Berechnungsmechaniken. Die konkreten Tier- und Pflanzenarten sowie ihre individuellen Forschungsanforderungen stehen ausschliesslich in `Arten.md`.
+Dieses Dokument beschreibt die allgemeinen Spielregeln und Berechnungsmechaniken. Die konkreten Tier- und Pflanzenarten sowie ihre individuellen Forschungsanforderungen stehen ausschliesslich in `arten.md`.
 
 ## 1. Zeit und Offline-Fortschritt
 
@@ -191,7 +191,7 @@ Die ersten vier Gebaeude sind von Beginn an vorhanden und starten auf Stufe 1. D
 
 Die Parkflaeche besitzt keine Mitarbeiter und keine Personalbindung.
 
-Sie schaltet mit hoeheren Stufen zusaetzliche Gehege und Treibhaeuser frei. Die konkrete Zuordnung der Arten zu den jeweiligen Gehegen und Treibhaeusern steht in `Arten.md`.
+Sie schaltet mit hoeheren Stufen zusaetzliche Gehege und Treibhaeuser frei. Die konkrete Zuordnung der Arten zu den jeweiligen Gehegen und Treibhaeusern steht in `arten.md`.
 
 Die Ausbauvoraussetzungen und Kosten der Parkflaeche muessen separat festgelegt werden.
 
@@ -359,7 +359,7 @@ Je nach Art koennen Voraussetzungen sein:
 - Forschungsdauer,
 - Goldkosten.
 
-Die konkreten Anforderungen jeder Art stehen in `Arten.md`.
+Die konkreten Anforderungen jeder Art stehen in `arten.md`.
 
 ### 9.3 Zuordnung der Mitarbeiter
 

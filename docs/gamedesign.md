@@ -2,7 +2,7 @@
 
 ## 1. Spielkonzept
 
-**DinoManager** ist eine 2D-Parkmanagement-Simulation mit Idle-, Incremental- und RPG-Elementen. Im Mittelpunkt stehen die Erforschung und Haltung prae historischer Tiere sowie der Aufbau einer wissenschaftlich orientierten Pflanzen- und Tierwelt.
+**DinoManager** ist eine 2D-Parkmanagement-Simulation mit Idle-, Incremental- und RPG-Elementen. Im Mittelpunkt stehen die Erforschung und Haltung praehistorischer Tiere sowie der Aufbau einer wissenschaftlich orientierten Pflanzen- und Tierwelt.
 
 Der Park ist neu eroeffnet. Die spielende Person wurde mit seiner Verwaltung und Weiterentwicklung beauftragt. Die grundlegende Infrastruktur und die ersten Gebaeude sind bereits vorhanden; der Park steht jedoch noch am Anfang seiner Entwicklung.
 
@@ -12,7 +12,7 @@ Das Spiel ist offline spielbar und bietet Fortschritt waehrend des aktiven Spiel
 
 - Zielgruppe: junge Erwachsene.
 - Die Darstellung praehistorischer Tiere und Pflanzen orientiert sich an wissenschaftlich plausiblen Rekonstruktionen.
-- Tiere werden als Tiere dargestellt, nicht als vermenschlichte oder komoe diantische Figuren.
+- Tiere werden als Tiere dargestellt, nicht als vermenschlichte oder komoediantische Figuren.
 - Humor kommt gelegentlich in internen Mitteilungen, Personalnachrichten und Unternehmenskommunikation vor.
 - Der Humor ist trocken und richtet sich an menschliche Mitarbeiter oder organisatorische Ablaeufe.
 - Die Spielwelt und ihre Praesentation werden eigenstaendig entwickelt. Es werden keine erkennbaren Handlungs-, Design- oder Praesentationsmuster bekannter Dinosaurier-Franchises uebernommen.
@@ -25,6 +25,19 @@ Das Spiel ist offline spielbar und bietet Fortschritt waehrend des aktiven Spiel
 - Fuer den ersten Prototyp sind einfache Platzhaltergrafiken ausreichend.
 - Hochwertigere Tier-, Pflanzen- und Gebaeudesprites koennen schrittweise ergaenzt werden.
 - Die Tiere sollen sich in Koerperform, Groesse und Silhouette klar unterscheiden.
+
+### 3.1 Bildschirm- und Fensterdarstellung
+
+DinoManager soll auf Desktop-PCs und Android-Geraeten mit unterschiedlichen Bildschirmgroessen, Fenstergroessen und Seitenverhaeltnissen spielbar sein.
+
+- Auf Desktop-PCs soll das Spiel in einem grosszuegigen Fenster dargestellt werden. Die Fenster- und Bildschirmgroesse muss flexibel unterstuetzt werden.
+- Auf Android-Geraeten muss sich die Darstellung an die jeweils verfuegbare Bildschirmflaeche anpassen.
+- Die Benutzeroberflaeche soll auf unterschiedlichen Bildschirmgroessen sinnvoll angeordnet und bedienbar bleiben.
+- Auf groesseren Bildschirmen koennen mehr Informationen gleichzeitig angezeigt werden. Auf kleineren Bildschirmen duerfen Informationen kompakter angeordnet oder ueber zusaetzliche Menues erreichbar sein.
+- Die Parkuebersicht soll sich an die verfuegbare Bildschirmflaeche anpassen, ohne dass wichtige Inhalte abgeschnitten oder verzerrt werden.
+- Pixelgrafiken sollen moeglichst scharf und ohne Verzerrungen dargestellt werden.
+
+Eine feste interne Aufloesung wird nicht vorgeschrieben. Die konkreten Bildschirm- und Layoutregeln werden im Verlauf der Entwicklung anhand der tatsaechlichen Spielszenen und der Zielgeraete festgelegt.
 
 ## 4. Parkuebersicht und Gebaeude
 
@@ -73,7 +86,7 @@ Die spielende Person entscheidet, welche Taetigkeit ein Mitarbeiter innerhalb se
 
 Mitarbeiter koennen krank werden und dadurch zeitweise ausfallen. Sie verlassen den Park jedoch nicht dauerhaft. Es gibt weder Kuendigungen noch Ruhestand oder endgueltigen Personalverlust.
 
-Die konkreten Regeln fuer Personalbindung, Taetigkeiten, Erfahrung und Krankheit stehen in `Spielmechaniken.md`.
+Die konkreten Regeln fuer Personalbindung, Taetigkeiten, Erfahrung und Krankheit stehen in `spielmechaniken.md`.
 
 ## 7. Besucher und Parkwirtschaft
 
@@ -85,7 +98,7 @@ Die Verwaltung ist fuer den Besuchereintritt erforderlich. Die Sauberkeit des Pa
 
 Die Gastronomie erhoeht den Eintrittspreis. Sie erzeugt keine separaten Einnahmen aus dem Verkauf von Speisen oder Getraenken.
 
-Die genauen Berechnungen fuer Besucher, Sauberkeit und Einnahmen stehen in `Spielmechaniken.md`.
+Die genauen Berechnungen fuer Besucher, Sauberkeit und Einnahmen stehen in `spielmechaniken.md`.
 
 ## 8. Langfristige Motivation
 

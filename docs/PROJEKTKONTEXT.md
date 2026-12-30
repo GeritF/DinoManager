@@ -26,6 +26,7 @@ Ziel ist ein eigenstaendiges, langfristig erweiterbares Spiel, das schrittweise 
 | Grafik | 2D-Pixel-Art |
 | Zielplattformen | Linux, Windows, Android |
 | Renderer | Compatibility, vorlaeufig ausgewaehlt |
+| Bildschirmdarstellung | Responsives Layout fuer unterschiedliche Bildschirm- und Fenstergroessen sowie Seitenverhaeltnisse; keine fest vorgeschriebene interne Aufloesung |
 | Veroeffentlichung | Open Source auf GitHub |
 
 C# wurde verworfen. GDScript ist die festgelegte Programmiersprache.
@@ -34,6 +35,8 @@ Die Entwicklung soll moeglichst vollstaendig mit kostenlosen Werkzeugen moeglich
 
 Das Projekt wird von einer Einzelperson mit ungefaehr 5-10 Stunden verfuegbarer Entwicklungszeit pro Woche umgesetzt. Loesungen sollten daher realistisch, nachvollziehbar und schrittweise umsetzbar sein.
 
+Die Benutzeroberflaeche und Darstellung muessen sich an unterschiedliche Bildschirmgroessen und Seitenverhaeltnisse auf Desktop-PCs und Android-Geraeten anpassen. Die konkreten Layouts und Darstellungsregeln werden im Verlauf der Entwicklung festgelegt. Pixelgrafiken sollen moeglichst scharf und unverzerrt dargestellt werden.
+
 ## 3. Projektdokumente
 
 Die Projektinformationen sind auf mehrere Dokumente verteilt:
@@ -41,10 +44,10 @@ Die Projektinformationen sind auf mehrere Dokumente verteilt:
 | Dokument | Inhalt |
 |---|---|
 | `PROJEKTKONTEXT.md` | Allgemeine Projektinformationen und Zusammenarbeit mit der KI |
-| `Gamedesign.md` | Spielidee, Zielgruppe, Spielwelt, Grafik und grundlegender Spielaufbau |
-| `Spielmechaniken.md` | Allgemeine Spielregeln und konkrete Spielmechaniken |
-| `Arten.md` | Tier- und Pflanzenarten sowie ihre Forschungs- und Freischaltungsabhaengigkeiten |
-| `ToDo.md` | Offene Entscheidungen, geplante Arbeiten und notwendige Tests |
+| `gamedesign.md` | Spielidee, Zielgruppe, Spielwelt, Grafik und grundlegender Spielaufbau |
+| `spielmechaniken.md` | Allgemeine Spielregeln und konkrete Spielmechaniken |
+| `arten.md` | Tier- und Pflanzenarten sowie ihre Forschungs- und Freischaltungsabhaengigkeiten |
+| `todo.md` | Offene Entscheidungen, geplante Arbeiten und notwendige Tests |
 
 Die Dokumente ergaenzen sich. Der Projektkontext ist keine vollstaendige Zusammenfassung aller anderen Dokumente.
 
@@ -55,7 +58,12 @@ Die Dokumente ergaenzen sich. Der Projektkontext ist keine vollstaendige Zusamme
 - Beruecksichtige die bereitgestellten Projektdokumente, bevor du neue Vorschlaege machst.
 - Frage gezielt nach weiteren Dokumenten, wenn fuer eine Aufgabe relevante Informationen fehlen.
 - Es ist in Ordnung, Informationen schrittweise anzufordern, statt zu Beginn saemtliche Dokumente einzulesen.
-- Wenn eine Information in einem Dokument fehlt, pruefe bei Bedarf, ob sie in einem anderen Dokument oder als offener Punkt in `ToDo.md` enthalten ist.
+- Wenn eine Information in einem Dokument fehlt, pruefe bei Bedarf, ob sie in einem anderen Dokument oder als offener Punkt in `todo.md` enthalten ist.
+- Wenn du auf einen Fehler, eine Unstimmigkeit oder einen konkreten Aenderungsbedarf in einem Projektdokument hinweist, nenne immer:
+  - den Dateinamen,
+  - die ungefaehre Zeilennummer (falls die exakte Zeilennummer nicht bekannt ist),
+  - das Kapitel bzw. den Abschnitt,
+  - den betroffenen Textabschnitt oder eine eindeutige Textstelle.
 
 ### 4.2 Entscheidungen und Vorschlaege unterscheiden
 
@@ -75,7 +83,7 @@ Wenn im Gespraech eine neue Entscheidung getroffen oder eine bestehende geaender
 - Identifiziere die betroffenen Dokumente.
 - Aktualisiere die vollstaendigen betroffenen Dokumente.
 - Entferne oder korrigiere dadurch ueberholte Angaben.
-- Passe `ToDo.md` an, wenn sich offene Aufgaben erledigt haben oder neue entstehen.
+- Passe `todo.md` an, wenn sich offene Aufgaben erledigt haben oder neue entstehen.
 - Achte darauf, dass die Dokumente untereinander widerspruchsfrei bleiben.
 
 ### 4.4 Technische Unterstuetzung

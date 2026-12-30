@@ -26,3 +26,10 @@ mono_crash.*.json
 
 # JetBrains Rider / IntelliJ
 .idea/
+
+# Godot Android export
+/android/
+
+# Godot export files
+*.pck
+*.zip
