@@ -1,3 +1,4 @@
+
 # DinoManager - Gamedesign
 
 ## 1. Spielkonzept
@@ -131,7 +132,10 @@ Lange Zwischensequenzen und umfangreiche Dialoge sind nicht vorgesehen. Die Text
 - Engine: Godot 4
 - Programmiersprache: GDScript
 - Zielplattformen: Linux, Windows und Android
-- Renderer: Compatibility, vorbehaltlich abschliessender Pruefung auf den Zielgeraeten
+- Android-Mindestversion: Android 7.0
+- Grafikvoraussetzung fuer Android: OpenGL ES 3.0
+- Renderer: Compatibility
 - Spielstaende werden ueber Godots `user://`-Pfad gespeichert, damit die plattformgerechte Speicherung auf den jeweiligen Systemen erfolgt.
 - Das Projekt soll quelloffen auf GitHub veroeffentlicht werden.
 - Die Entwicklung soll ohne kostenpflichtige Werkzeuge oder Dienste moeglich sein.
+

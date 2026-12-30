@@ -1,3 +1,4 @@
+
 # DinoManager - Spielmechaniken
 
 Dieses Dokument beschreibt die allgemeinen Spielregeln und Berechnungsmechaniken. Die konkreten Tier- und Pflanzenarten sowie ihre individuellen Forschungsanforderungen stehen ausschliesslich in `arten.md`.
@@ -104,7 +105,7 @@ Aus dieser Liste wird ein Mitarbeiter zufaellig ausgewaehlt. Alle Mitarbeiter au
 
 Nach Ablauf der vier Spielstunden wird der Mitarbeiter wieder gesund und kann seine Taetigkeit fortsetzen.
 
-### 3.3 Krankheitsprävention
+### 3.3 Krankheitspraevention
 
 Die Pflegestation besitzt die Faehigkeit "Krankheitspraevention".
 
@@ -162,7 +163,7 @@ Faehigkeiten der Mitarbeiter koennen gemeinsam einen Effekt fuer das jeweilige G
 
 Dafuer werden die relevanten Faehigkeiten der zugewiesenen Mitarbeiter zusammengefasst. Die konkrete Aggregationsformel haengt von der jeweiligen Mechanik ab.
 
-Bei der Krankheitsprävention wird beispielsweise der Entwicklungsstand der Mitarbeiter in der Pflegestation beruecksichtigt.
+Bei der Krankheitspraevention wird beispielsweise der Entwicklungsstand der Mitarbeiter in der Pflegestation beruecksichtigt.
 
 ## 5. Gebaeude und Ausbaustufen
 
@@ -222,7 +223,7 @@ Moegliche Taetigkeiten sind:
 - zusaetzliche Parkreinigung,
 - Tiergesundheit,
 - Botanik,
-- Krankheitsprävention.
+- Krankheitspraevention.
 
 Auch diese Mitarbeiter erhalten nur Erfahrung fuer die jeweils ausgewaehlte Taetigkeit.
 
@@ -389,3 +390,4 @@ Die derzeit vorgesehene Reihenfolge:
 8. Erfahrungspunkte der Mitarbeiter aktualisieren.
 
 Die Reihenfolge ist im Prototyp zu pruefen. Aenderungen muessen fuer aktive und offline berechnete Spielzeit gleichermassen gelten.
+

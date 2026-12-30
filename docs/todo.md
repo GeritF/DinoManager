@@ -1,6 +1,6 @@
-# DinoManager – ToDo
+# DinoManager - ToDo
 
-Dieses Dokument enthält offene Entscheidungen, Implementierungsaufgaben und Balance-Tests. Bereits festgelegte Regeln werden nicht erneut als offene Designfragen behandelt.
+Dieses Dokument enthaelt offene Entscheidungen, Implementierungsaufgaben und Balance-Tests. Bereits festgelegte Regeln werden nicht erneut als offene Designfragen behandelt.
 
 ## 1. Projektgrundlage und Technik
 
@@ -8,8 +8,8 @@ Dieses Dokument enthält offene Entscheidungen, Implementierungsaufgaben und Bal
 - [x] Repository-Grundstruktur mit `docs/` und `dino-manager/` anlegen.
 - [x] Godot-Projekt im Unterverzeichnis `dino-manager/` ablegen.
 - [x] Godot-Projektordnerstruktur anlegen.
-- [x] Godot-spezifische `.gitignore` prüfen.
-- [x] `.idea/` in der `.gitignore` des Repository-Roots ergänzen.
+- [x] Godot-spezifische `.gitignore` pruefen.
+- [x] `.idea/` in der `.gitignore` des Repository-Roots ergaenzen.
 - [x] Bereits versionierte Rider-Einstellungen aus dem Git-Index entfernen.
 - [x] Bereinigung der Rider-Einstellungen committen.
 - [ ] Godot-Projektstruktur dokumentieren.
@@ -23,6 +23,7 @@ Dieses Dokument enthält offene Entscheidungen, Implementierungsaufgaben und Bal
 - [ ] Vorhandene Projektdokumente auf ASCII-Schreibweise umstellen.
 - [ ] Renderer Compatibility auf den vorgesehenen Zielgeraeten testen.
 - [ ] Android-Export einrichten und testen.
+- [ ] Android-Mindestversion 7.0 und OpenGL-ES-3.0-Unterstuetzung bei Export und Tests beruecksichtigen.
 - [ ] Windows-Build testen.
 - [ ] Linux-Build testen.
 - [ ] Godot-Exportvorlagen einrichten.
@@ -30,7 +31,45 @@ Dieses Dokument enthält offene Entscheidungen, Implementierungsaufgaben und Bal
 - [ ] Speichersystem ueber `user://` implementieren.
 - [ ] Speichern und Laden auf allen Zielplattformen testen.
 
-## 2. Parkübersicht und Gebäude
+### Skalierung und Bildschirmdarstellung
+
+- [ ] Godot-Projekt entsprechend der festgelegten Skalierungsstrategie konfigurieren:
+  - Stretch-Modus `viewport`
+  - Ganzzahlige Skalierung (`integer`)
+  - Nearest-Filterung
+  - Aspect-Einstellung `expand`
+- [ ] Erste Spielszene mit unterschiedlichen Bildschirmgroessen und Seitenverhaeltnissen testen.
+- [ ] Responsive UI auf Desktop und Android testen.
+- [ ] Lesbarkeit von Texten und Bedienbarkeit von UI-Elementen auf unterschiedlichen Bildschirmgroessen pruefen.
+- [ ] Pruefen, ob die UI getrennt von der niedrig aufgeloesten Spielwelt dargestellt werden muss.
+- [ ] Geeignete interne Aufloesung anhand erster Prototypen festlegen.
+
+### Debug-Export
+
+- [ ] In einer fruehen Entwicklungsphase eine einfache Funktion zum Exportieren von Debuginformationen implementieren.
+- [ ] Spielversion und Godot-Version exportieren.
+- [ ] Betriebssystem und Betriebssystemversion erfassen.
+- [ ] Geraetemodell und Geraetearchitektur erfassen, soweit verfuegbar.
+- [ ] Verwendeten Renderer erfassen.
+- [ ] Grafiktreiber- und Grafik-API-Informationen erfassen, soweit verfuegbar.
+- [ ] Bildschirmaufloesung und Pixeldichte erfassen, soweit verfuegbar.
+- [ ] Relevante Laufzeitfehler und Warnungen aufnehmen.
+- [ ] Zeitstempel des Exports aufnehmen.
+- [ ] Exportformat festlegen und implementieren (Textdatei oder JSON).
+- [ ] Speicherort und Bedienung der Exportfunktion festlegen.
+- [ ] Sicherstellen, dass keine vertraulichen oder personenbezogenen Daten exportiert werden.
+- [ ] Sicherstellen, dass Spielstaende nicht automatisch Bestandteil des Debug-Exports sind.
+
+### Android-Kompatibilitaet
+
+- [ ] Installierte Android-Version des Samsung Galaxy S24 dokumentieren.
+- [ ] Installierte Android-Version des Samsung Galaxy S10 dokumentieren.
+- [ ] Genaue Hardwarevariante des Samsung Galaxy S10 dokumentieren.
+- [ ] Android-Export auf dem Samsung Galaxy S10 testen.
+- [ ] Android-Export auf dem Samsung Galaxy S24 testen.
+- [ ] Darstellung und Bedienbarkeit auf beiden Android-Testgeraeten pruefen.
+
+## 2. Parkuebersicht und Gebaeude
 
 - [ ] Festes Parklayout als erste spielbare Uebersicht entwerfen.
 - [ ] Positionen der fuenf Gebaeudetypen festlegen.
@@ -72,7 +111,7 @@ Dieses Dokument enthält offene Entscheidungen, Implementierungsaufgaben und Bal
 - [ ] Einen Mitarbeiter gleichverteilt aus der geeigneten Liste auswaehlen.
 - [ ] Hoechstens eine Neuerkrankung pro Spielstundenpruefung zulassen.
 - [ ] Erkrankungsdauer von vier Spielstunden implementieren.
-- [ ] Anzeige „Krank“ und ausgegraute Darstellung implementieren.
+- [ ] Anzeige "Krank" und ausgegraute Darstellung implementieren.
 - [ ] Arbeitspausen waehrend der Erkrankung umsetzen.
 - [ ] Forschungsunterbrechung bei Erkrankung des Forschers umsetzen.
 - [ ] Krankheitsprävention als Faehigkeit implementieren.
@@ -101,7 +140,7 @@ Dieses Dokument enthält offene Entscheidungen, Implementierungsaufgaben und Bal
 - [ ] Startwert 50 % setzen.
 - [ ] Kritischen Wert 5 % setzen.
 - [ ] Besucherblockade bei kritischer Sauberkeit implementieren.
-- [ ] Vorlaeufige Reinigungsformel prototypisch umsetzen: `1 + 0,1 × (Reinigungslevel − 1)`.
+- [ ] Vorlaeufige Reinigungsformel prototypisch umsetzen: `1 + 0,1 x (Reinigungslevel - 1)`.
 - [ ] Vorlaeufigen Reinigungsbedarf `Personalbindung + 0,5` testen.
 - [ ] Sauberkeitsverlauf bei unterschiedlichen Parkgroessen testen.
 - [ ] Sauberkeitsverlauf bei unterschiedlichen Personalbindungen testen.
@@ -152,7 +191,10 @@ Dieses Dokument enthält offene Entscheidungen, Implementierungsaufgaben und Bal
 - [ ] Treibhauskapazitaeten festlegen.
 - [ ] Pflanzenpraeferenzen der Pflanzenfresser festlegen.
 - [ ] Mindestens drei geeignete Pflanzen pro Pflanzenfresserart als Planungsziel ueberpruefen.
-- [ ] Versorgung der ersten beiden Pflanzenfresser durch das integrierte Treibhaus der Pflegestation testen.
+- [ ] Versorgungskapazitaet der Pflegestation fuer bis zu zwei Pflanzenfresser definieren und testen. Dabei handelt es sich um eine allgemeine Versorgungskapazitaet, nicht um zwei festgelegte Arten.
+- [ ] Klaeren, wie die Startversorgung der Pflegestation ohne vorherige Pflanzenforschung und ohne regulaeres Treibhaus funktioniert.
+- [ ] Die Startversorgung mit der Regel abstimmen, dass fuer die DNA-Freischaltung eines Pflanzenfressers zuvor dessen benoetigte Pflanzen erforscht und im passenden Treibhaus angebaut werden muessen.
+- [ ] Sicherstellen, dass der Spieler zu Spielbeginn ohne Pflanzenforschung und regulaeres Treibhaus einen ersten Dinosaurier halten und Gaeste im Park empfangen kann.
 - [ ] Freischaltung der zehn Gehege und fuenf regulaeren Treibhaeuser anhand der Parkstufen testen.
 - [ ] Sicherstellen, dass Arten nicht vor Freischaltung ihrer passenden Unterbringung erforscht werden koennen.
 
@@ -181,6 +223,10 @@ Dieses Dokument enthält offene Entscheidungen, Implementierungsaufgaben und Bal
 - [ ] Farbpalette, Perspektive und Beleuchtung verbindlich festlegen.
 - [ ] Platzhaltergrafiken fuer den ersten Prototyp erstellen.
 - [ ] Tier- und Pflanzensprites schrittweise durch finale Grafiken ersetzen.
+- [ ] Responsive Layouts fuer unterschiedliche Desktop-Aufloesungen und Seitenverhaeltnisse testen.
+- [ ] Responsive Layouts fuer unterschiedliche Android-Aufloesungen und Seitenverhaeltnisse testen.
+- [ ] Touchbedienbarkeit und ausreichende Groesse der UI-Elemente auf Android testen.
+- [ ] Lesbarkeit der UI bei unterschiedlichen Darstellungs- und Skalierungsbedingungen pruefen.
 
 ## 12. Offline-Fortschritt und Tests
 
@@ -207,3 +253,4 @@ Dieses Dokument enthält offene Entscheidungen, Implementierungsaufgaben und Bal
 - [ ] Speichern und Laden implementieren.
 - [ ] Erste Offline-Berechnung implementieren.
 - [ ] Den vollstaendigen ersten Spielfortschritt vom Start bis zur Einstellung des zweiten Mitarbeiters testen.
+- [ ] Spielstart ohne erforschte Pflanzen und ohne regulaeres Treibhaus testen: Pflegestation versorgt bis zu zwei Pflanzenfresser, sodass der erste Dinosaurier gehalten und der Park fuer Gaeste geoeffnet werden kann.

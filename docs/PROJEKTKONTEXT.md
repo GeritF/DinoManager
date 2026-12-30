@@ -8,7 +8,7 @@ Die konkreten Spielmechaniken und Detailentscheidungen gehoeren nicht hierher, s
 
 **DinoManager** ist ein eigenstaendiges 2D-Parkmanagement-Spiel mit Idle-, Incremental- und RPG-Elementen.
 
-Im Mittelpunkt stehen praehistorische Tiere und Pflanzen, deren Erforschung sowie die Verwaltung und Weiterentwicklung eines wissenschaftlich orientierten Parks.
+Im Mittelpunkt stehen prae-historische Tiere und Pflanzen, deren Erforschung sowie die Verwaltung und Weiterentwicklung eines wissenschaftlich orientierten Parks.
 
 Das Spiel richtet sich an junge Erwachsene. Die Darstellung orientiert sich an wissenschaftlich plausibler Paleoart, umgesetzt als 2D-Pixel-Art. Tiere werden ernsthaft und nicht als vermenschlichte oder niedliche Comicfiguren dargestellt.
 
@@ -24,8 +24,8 @@ Ziel ist ein eigenstaendiges, langfristig erweiterbares Spiel, das schrittweise 
 | Programmiersprache | GDScript |
 | Entwicklungsumgebung | JetBrains Rider |
 | Grafik | 2D-Pixel-Art |
+| Renderer | Compatibility, festgelegt |
 | Zielplattformen | Linux, Windows, Android |
-| Renderer | Compatibility, vorlaeufig ausgewaehlt |
 | Bildschirmdarstellung | Responsives Layout fuer unterschiedliche Bildschirm- und Fenstergroessen sowie Seitenverhaeltnisse; keine fest vorgeschriebene interne Aufloesung |
 | Veroeffentlichung | Open Source auf GitHub |
 
@@ -36,6 +36,8 @@ Die Entwicklung soll moeglichst vollstaendig mit kostenlosen Werkzeugen moeglich
 Das Projekt wird von einer Einzelperson mit ungefaehr 5-10 Stunden verfuegbarer Entwicklungszeit pro Woche umgesetzt. Loesungen sollten daher realistisch, nachvollziehbar und schrittweise umsetzbar sein.
 
 Die Benutzeroberflaeche und Darstellung muessen sich an unterschiedliche Bildschirmgroessen und Seitenverhaeltnisse auf Desktop-PCs und Android-Geraeten anpassen. Die konkreten Layouts und Darstellungsregeln werden im Verlauf der Entwicklung festgelegt. Pixelgrafiken sollen moeglichst scharf und unverzerrt dargestellt werden.
+
+Weitere technische Voraussetzungen und Rahmenbedingungen sind in `rahmenbedingungen.md` dokumentiert. Die Begruendung wichtiger technischer Entscheidungen ist in `technische_entscheidungen.md` festgehalten.
 
 ## 3. Projektdokumente
 
@@ -48,6 +50,8 @@ Die Projektinformationen sind auf mehrere Dokumente verteilt:
 | `spielmechaniken.md` | Allgemeine Spielregeln und konkrete Spielmechaniken |
 | `arten.md` | Tier- und Pflanzenarten sowie ihre Forschungs- und Freischaltungsabhaengigkeiten |
 | `todo.md` | Offene Entscheidungen, geplante Arbeiten und notwendige Tests |
+| `rahmenbedingungen.md` | Technische Voraussetzungen, Entwicklungsumgebung, Hardware und Zielplattformen |
+| `technische_entscheidungen.md` | Begruendete technische Entscheidungen und betrachtete Alternativen |
 
 Die Dokumente ergaenzen sich. Der Projektkontext ist keine vollstaendige Zusammenfassung aller anderen Dokumente.
 
@@ -59,6 +63,10 @@ Die Dokumente ergaenzen sich. Der Projektkontext ist keine vollstaendige Zusamme
 - Frage gezielt nach weiteren Dokumenten, wenn fuer eine Aufgabe relevante Informationen fehlen.
 - Es ist in Ordnung, Informationen schrittweise anzufordern, statt zu Beginn saemtliche Dokumente einzulesen.
 - Wenn eine Information in einem Dokument fehlt, pruefe bei Bedarf, ob sie in einem anderen Dokument oder als offener Punkt in `todo.md` enthalten ist.
+- Wenn aktuelle Dokumentinhalte oder andere Informationen fuer eine Aufgabe fehlen, frage zuerst danach, bevor du mit der Bearbeitung beginnst.
+- Erstelle oder ueberarbeite keine Dokumente auf Grundlage vermuteter Inhalte oder veralteter Fassungen, wenn die aktuelle Version benoetigt wird.
+- Gehe beim Einholen fehlender Informationen schrittweise vor und frage jeweils nur nach dem naechsten benoetigten Dokument oder der naechsten benoetigten Information.
+- Beginne mit der eigentlichen Bearbeitung erst, wenn die dafuer erforderliche Informationsgrundlage vorliegt.
 - Wenn du auf einen Fehler, eine Unstimmigkeit oder einen konkreten Aenderungsbedarf in einem Projektdokument hinweist, nenne immer:
   - den Dateinamen,
   - die ungefaehre Zeilennummer (falls die exakte Zeilennummer nicht bekannt ist),
@@ -85,6 +93,7 @@ Wenn im Gespraech eine neue Entscheidung getroffen oder eine bestehende geaender
 - Entferne oder korrigiere dadurch ueberholte Angaben.
 - Passe `todo.md` an, wenn sich offene Aufgaben erledigt haben oder neue entstehen.
 - Achte darauf, dass die Dokumente untereinander widerspruchsfrei bleiben.
+- Fordere vor einer Dokumentaktualisierung die aktuelle Fassung an, falls sie im Gespraech noch nicht vorliegt.
 
 ### 4.4 Technische Unterstuetzung
 

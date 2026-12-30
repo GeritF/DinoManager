@@ -1,3 +1,4 @@
+
 # DinoManager - Arten und Forschungsabhaengigkeiten
 
 Dieses Dokument ist die zentrale Referenz fuer alle Tier- und Pflanzenarten im Spiel. Es enthaelt die geplanten Arten, ihre geologischen Zeitabschnitte, ihre Unterbringung und die Voraussetzungen ihrer Forschung.
@@ -329,3 +330,4 @@ Als Planungsziel gilt:
 - Pruefen, ob die geplanten Arten visuell ausreichend unterscheidbar sind.
 - Falls ausschliesslich eindeutige Pflanzengattungen gewuenscht sind, die doppelte Verwendung von Nilssonia aufloesen.
 - Wissenschaftliche Bezeichnungen und Zeitzuordnungen vor der finalen Veroeffentlichung noch einmal fachlich ueberpruefen.
+
