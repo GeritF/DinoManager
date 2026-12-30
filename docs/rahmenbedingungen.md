@@ -179,40 +179,33 @@ Folgende App-Einstellungen sind festgelegt:
 | Berechtigungen | Keine zusätzlichen Berechtigungen |
 | Eigenes App-Icon | Noch nicht eingerichtet |
 
-Eine Debug-APK wurde erfolgreich erstellt.
+Die Debug-APK wird im Projektordner unter `builds/` abgelegt. Der Ordner soll in die Dokumentation aufgenommen und in die `.gitignore` eingetragen werden (siehe ToDo).
 
-Pfad der erstellten APK:
+Pfad der aktuell erstellten APK:
 
 `/home/gerit/DEV/4_DinoManager/dino-manager/builds/DinoManager-debug.apk`
 
-**Bisheriger Teststand**
+**Teststand**
 
 | Test | Ergebnis |
 |---|---|
 | APK-Erstellung | Erfolgreich |
 | Installation auf Samsung Galaxy S10 | Erfolgreich |
-| Start der App auf Samsung Galaxy S10 | Fehlgeschlagen, Ursache gefunden |
-| Test auf Samsung Galaxy S24 | Noch nicht durchgeführt |
+| Start der App auf Samsung Galaxy S10 | Erfolgreich (Testszene mit grünem Hintergrund und Begrüßung) |
+| Installation auf Samsung Galaxy S24 | Erfolgreich |
+| Start der App auf Samsung Galaxy S24 | Erfolgreich (Testszene mit grünem Hintergrund und Begrüßung) |
 
-**Ursache für den fehlgeschlagenen App-Start**
+Auf beiden Geräten wurden ohne schwarze Ränder im Vollbild dargestellt. Die Schriftgröße der Begrüßung wurde auf dem S10 als gut lesbar bewertet.
 
-Die Android-Systemprotokolle wurden mit `adb logcat` untersucht.
+**Historie: Fehlerursache beim ersten Start auf dem Galaxy S10**
+
+Die Android-Systemprotokolle wurden zunächst mit `adb logcat` untersucht.
 
 Dabei wurde folgende Fehlermeldung festgestellt:
 
 `Error: Can't run project: no main scene defined in the project.`
 
-Die anschließenden Meldungen zeigen, dass die Initialisierung der Godot-Engine deshalb abgebrochen wurde.
-
-Die Ursache ist somit eindeutig:
-
-Im Godot-Projekt ist noch keine Hauptszene festgelegt.
-
-Das Projekt befindet sich noch in einem frühen Entwicklungsstadium. Eine eigentliche Spielszene existiert bisher noch nicht. Die fehlende Hauptszene ist daher kein nachgewiesenes Android-Kompatibilitätsproblem.
-
-Die Erstellung und Festlegung der ersten Hauptszene erfolgt im Rahmen der eigentlichen Spielentwicklung.
-
-Die erfolgreiche APK-Erstellung und Installation bedeuten noch nicht, dass die Android-Version des Spiels bereits lauffähig ist.
+Die Ursache war eindeutig: Im Godot-Projekt war noch keine Hauptszene festgelegt. Das war kein Android-Kompatibilitätsproblem. Die Hauptszene `res://scenes/main/main.tscn` ist inzwischen festgelegt, der Start auf beiden Testgeräten war erfolgreich.
 
 ## 2. Zielplattformen
 
@@ -260,21 +253,24 @@ Für die grafische Umsetzung gelten folgende Anforderungen:
 - Unterstützung unterschiedlicher Bildschirmauflösungen und Seitenverhältnisse
 - Responsive Benutzeroberflächen für Desktop und Android
 - Berücksichtigung von Touchbedienung auf Mobilgeräten
+- Vollbilddarstellung ohne schwarze Ränder
 
 ### 4.1 Skalierung der Spielgrafik
 
-Für die Darstellung der Spielwelt ist folgende Skalierungsstrategie festgelegt:
+Für die Darstellung der Spielwelt ist folgende Skalierungsstrategie festgelegt (siehe TD-002):
 
-- Godot-Stretch-Modus `viewport`
-- Ganzzahlige Skalierung (`integer`)
-- Nearest-Filterung für Pixelgrafiken
+- Godot-Stretch-Modus `canvas_items`
 - Aspect-Einstellung `expand`
+- Nearest-Filterung für Pixelgrafiken als Standard-Texturfilter
+- Basisauflösung 1280 x 720
 
-Die ganzzahlige Skalierung und Nearest-Filterung sollen eine möglichst scharfe Darstellung der Pixelgrafiken sicherstellen.
+Das Spiel läuft im Vollbild. Die Spielfläche füllt das Display vollständig aus. Je nach Seitenverhältnis sieht der Spieler einen größeren oder kleineren Ausschnitt und muss gegebenenfalls wischen, um weitere Bereiche zu erreichen.
 
-Die Aspect-Einstellung `expand` soll unterschiedliche Bildschirmformate berücksichtigen, ohne die Spielwelt zu verzerren.
+Die ganzzahlige Skalierung (`integer`) mit dem Stretch-Modus `viewport` wurde verworfen, weil sie bei nicht passenden Fenstergrößen schwarze Ränder erzeugt.
 
-Eine feste interne Auflösung ist noch nicht festgelegt. Sie wird anhand erster Prototypen und Tests bestimmt.
+Nearest-Filterung sorgt weiterhin für eine unverschwommene Darstellung der Pixelgrafiken. Pixelgrößen können dadurch bei nicht ganzzahliger Skalierung minimal ungleichmäßig wirken. Dies wird bei der Pixel-Art-Darstellung gesondert geprüft.
+
+Die Basisauflösung gilt für die Testszene. Ob sie für das Spiel übernommen wird, entscheidet sich anhand erster Prototypen.
 
 ### 4.2 Benutzeroberfläche
 
@@ -285,6 +281,8 @@ Hierfür sollen Godot-Control-Nodes, Container und Anker für ein responsives La
 Texte müssen lesbar und Bedienelemente ausreichend groß und gut bedienbar bleiben. Auf Android ist insbesondere die Touchbedienung zu berücksichtigen.
 
 Die Skalierungsstrategie für Spielgrafik und Benutzeroberfläche muss so gestaltet werden, dass beide Bereiche ihren jeweiligen Darstellungsanforderungen gerecht werden.
+
+Schriftgrößen werden in den jeweiligen Szenen festgelegt und auf den Testgeräten geprüft. Die Begrüßung der Testszene verwendet die Schriftgröße 48.
 
 Falls die Skalierung der Spielwelt die Darstellung der Benutzeroberfläche unnötig einschränkt, soll die UI technisch getrennt von der niedrig aufgelösten Spielwelt dargestellt werden.
 

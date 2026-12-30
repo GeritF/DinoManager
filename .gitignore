@@ -33,3 +33,6 @@ mono_crash.*.json
 # Godot export files
 *.pck
 *.zip
+
+# Exportierte Builds (Debug-APK, Windows, Linux); Ordner liegt im Godot-Projekt
+dino-manager/builds/

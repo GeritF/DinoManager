@@ -28,7 +28,7 @@ Ziel ist ein eigenständiges, langfristig erweiterbares Spiel, das schrittweise 
 | Zielplattformen | Linux, Windows, Android |
 | Android-Mindestversion | Android 7.0 (API 24) |
 | Android-Grafik-API | OpenGL ES 3.0 |
-| Bildschirmdarstellung | Responsives Layout für unterschiedliche Bildschirm- und Fenstergrößen sowie Seitenverhältnisse; keine fest vorgeschriebene interne Auflösung |
+| Bildschirmdarstellung | Vollbild ohne schwarze Ränder über den Stretch-Modus `canvas_items` mit Aspect `expand`. Basisauflösung der Testszene 1280 x 720. Die endgültige interne Auflösung wird anhand von Prototypen festgelegt. |
 | Veröffentlichung | Open Source auf GitHub |
 
 C# wurde verworfen. GDScript ist die festgelegte Programmiersprache.
@@ -39,7 +39,7 @@ Das Projekt wird von einer Einzelperson mit ungefähr 5–10 Stunden verfügbare
 
 Die Benutzeroberfläche und Darstellung müssen sich an unterschiedliche Bildschirmgrößen und Seitenverhältnisse auf Desktop-PCs und Android-Geräten anpassen. Die konkreten Layouts und Darstellungsregeln werden im Verlauf der Entwicklung festgelegt. Pixelgrafiken sollen möglichst scharf und unverzerrt dargestellt werden.
 
-Die Android-Exportumgebung wurde eingerichtet und ein erster Debug-APK-Export erfolgreich erstellt. Die APK konnte auf dem Samsung Galaxy S10 installiert werden. Der erste Start scheiterte, weil im Godot-Projekt noch keine Hauptszene festgelegt war. Ein Android-Kompatibilitätsproblem wurde dabei nicht festgestellt. Ein erfolgreicher Start auf dem Galaxy S10 sowie Tests auf dem Galaxy S24 stehen noch aus.
+Die Android-Exportumgebung ist eingerichtet. Die Debug-APK wurde erfolgreich erstellt und auf dem Samsung Galaxy S10 und dem Samsung Galaxy S24 installiert und gestartet. Der erste Start auf dem S10 scheiterte zunächst, weil im Godot-Projekt noch keine Hauptszene festgelegt war. Nach Festlegung der Hauptszene (`scenes/main/main.tscn`) startet die Testszene auf beiden Geräten ohne Fehler im Vollbild. Ein Android-Kompatibilitätsproblem wurde nicht festgestellt.
 
 Weitere technische Voraussetzungen und Rahmenbedingungen sind in `rahmenbedingungen.md` dokumentiert. Die Begründung wichtiger technischer Entscheidungen ist in `technische_entscheidungen.md` festgehalten.
 

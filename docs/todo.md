@@ -12,7 +12,7 @@ Dieses Dokument enthaelt offene Entscheidungen, Implementierungsaufgaben und Bal
 - [x] `.idea/` in der `.gitignore` des Repository-Roots ergaenzen.
 - [x] Bereits versionierte Rider-Einstellungen aus dem Git-Index entfernen.
 - [x] Bereinigung der Rider-Einstellungen committen.
-- [ ] Godot-Projektstruktur dokumentieren.
+- [x] Godot-Projektstruktur dokumentieren.
 - [ ] GDScript-Codekonventionen finalisieren und in `docs/CODEKONVENTIONEN.md` dokumentieren.
 - [ ] Zweier-Einrueckung in Rider und Godot anhand der ersten GDScript-Dateien testen.
 - [ ] `.editorconfig` pruefen und vereinheitlichen.
@@ -22,6 +22,10 @@ Dieses Dokument enthaelt offene Entscheidungen, Implementierungsaufgaben und Bal
 - [ ] Inhaltsstruktur und Inhalt der README festlegen.
 - [ ] Vorhandene Projektdokumente auf ASCII-Schreibweise umstellen.
 - [ ] Renderer Compatibility auf den vorgesehenen Zielgeraeten testen.
+- [x] `rahmenbedingungen.md` um den aktuellen Teststand (S24-Start, geaenderte Skalierung) ergaenzen.
+- [ ] `dino-manager/builds/` in die `.gitignore` eintragen (Projektdokumentation ist bereits in `projektstruktur.md` ergaenzt).
+- [ ] `test.gd` und `test.gd.uid` im Projektstamm entfernen, sobald das Projekt einen Grundstein hat.
+- [ ] Jolt Physics in den Projekteinstellungen vorerst belassen (fuer 2D nicht benoetigt, spaeter pruefen).
 
 ### Android-Export und Entwicklungsumgebung
 
@@ -47,9 +51,9 @@ Dieses Dokument enthaelt offene Entscheidungen, Implementierungsaufgaben und Bal
 - [x] Android-Java-SDK- und Android-SDK-Pfade in Godot ueberpruefen.
 - [x] Android-Exportprofil und grundlegende Exportfunktion ueberpruefen.
 - [x] Fehlerursache beim Start der App auf dem Samsung Galaxy S10 ermitteln.
-- [ ] Hauptszene erstellen und in den Projekteinstellungen als Hauptszene festlegen.
-- [ ] Erneut eine Android-Debug-APK erstellen und den erfolgreichen App-Start auf dem Samsung Galaxy S10 ueberpruefen.
-- [ ] Android-Export und App-Start auf dem Samsung Galaxy S24 testen.
+- [x] Hauptszene erstellen und in den Projekteinstellungen als Hauptszene festlegen.
+- [x] Erneut eine Android-Debug-APK erstellen und den erfolgreichen App-Start auf dem Samsung Galaxy S10 ueberpruefen.
+- [x] Android-Export und App-Start auf dem Samsung Galaxy S24 testen.
 - [ ] Android-Mindestversion 7.0 und OpenGL-ES-3.0-Unterstuetzung bei Export und Tests beruecksichtigen.
 
 ### Weitere Plattformen und Grundfunktionen
@@ -61,14 +65,16 @@ Dieses Dokument enthaelt offene Entscheidungen, Implementierungsaufgaben und Bal
 
 ### Skalierung und Bildschirmdarstellung
 
-- [ ] Godot-Projekt entsprechend der festgelegten Skalierungsstrategie konfigurieren:
-  - Stretch-Modus `viewport`
-  - Ganzzahlige Skalierung (`integer`)
-  - Nearest-Filterung
+- [x] Godot-Projekt entsprechend der festgelegten Skalierungsstrategie konfigurieren (TD-002, ueberarbeitet):
+  - Stretch-Modus `canvas_items`
   - Aspect-Einstellung `expand`
-- [ ] Erste Spielszene mit unterschiedlichen Bildschirmgroessen und Seitenverhaeltnissen testen.
+  - Nearest-Filterung
+  - Basisaufloesung 1280 x 720
+  - Ganzzahlige Skalierung entfaellt, da sie schwarze Raender erzeugt
+- [ ] Erste Spielszene mit unterschiedlichen Bildschirmgroessen und Seitenverhaeltnissen testen (bisher auf Samsung Galaxy S10 und S24 ohne schwarze Raender geprueft; weitere Formate offen).
 - [ ] Responsive UI auf Desktop und Android testen.
 - [ ] Lesbarkeit von Texten und Bedienbarkeit von UI-Elementen auf unterschiedlichen Bildschirmgroessen pruefen.
+- [ ] Schriftgroessen der Testszene auf weiteren Geraeten und Desktop pruefen (Begruessung aktuell Schriftgroesse 48).
 - [ ] Pruefen, ob die UI getrennt von der niedrig aufgeloesten Spielwelt dargestellt werden muss.
 - [ ] Geeignete interne Aufloesung anhand erster Prototypen festlegen.
 
@@ -96,10 +102,10 @@ Dieses Dokument enthaelt offene Entscheidungen, Implementierungsaufgaben und Bal
 - [x] Samsung Galaxy S10 ueber ADB erkennen.
 - [x] Android-Debug-APK auf dem Samsung Galaxy S10 installieren.
 - [x] Ursache fuer den fehlgeschlagenen App-Start auf dem Samsung Galaxy S10 ermitteln: Es ist noch keine Hauptszene festgelegt.
-- [ ] Hauptszene erstellen und festlegen.
-- [ ] App-Start auf dem Samsung Galaxy S10 erfolgreich testen.
-- [ ] Android-Export auf dem Samsung Galaxy S24 testen.
-- [ ] App-Start auf dem Samsung Galaxy S24 erfolgreich testen.
+- [x] Hauptszene erstellen und festlegen.
+- [x] App-Start auf dem Samsung Galaxy S10 erfolgreich testen.
+- [x] Android-Export auf dem Samsung Galaxy S24 testen.
+- [x] App-Start auf dem Samsung Galaxy S24 erfolgreich testen.
 - [ ] Darstellung und Bedienbarkeit auf beiden Android-Testgeraeten pruefen.
 - [ ] Kompatibilitaet mit Android 7.0 und OpenGL ES 3.0 ueberpruefen.
 

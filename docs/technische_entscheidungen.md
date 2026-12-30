@@ -109,7 +109,7 @@ https://docs.godotengine.org/en/stable/about/system_requirements.html
 
 ## TD-002: Skalierungsstrategie fuer Pixelgrafik und Benutzeroberflaeche
 
-**Status:** Beschlossen
+**Status:** Beschlossen (ueberarbeitet; zuvor Stretch-Modus `viewport` mit ganzzahliger Skalierung)
 
 **Bereich:** Grafik / Darstellung / Benutzeroberflaeche
 
@@ -119,18 +119,14 @@ https://docs.godotengine.org/en/stable/about/system_requirements.html
 
 Fuer die Darstellung der Spielwelt wird folgende Skalierungsstrategie verwendet:
 
-- Stretch-Modus `viewport`
-- Ganzzahlige Skalierung (`integer`)
-- Nearest-Filterung fuer Pixelgrafiken
+- Stretch-Modus `canvas_items`
 - Aspect-Einstellung `expand`
+- Nearest-Filterung als Standard-Texturfilter (`textures/canvas_textures/default_texture_filter=0`)
+- Basisaufloesung 1280 x 720 (`window/size/viewport_width` und `window/size/viewport_height`)
 
-Die Benutzeroberflaeche wird responsiv aufgebaut und soll sich an unterschiedliche Bildschirmgroessen und Seitenverhaeltnisse anpassen.
+Das Spiel laeuft immer im Vollbild. Das Fenster wird vollstaendig ausgefuellt, schwarze Raender treten nicht auf. Je nach Seitenverhaeltnis des Displays sieht der Spieler einen groesseren oder kleineren Ausschnitt der Spielflaeche und muss gegebenenfalls nach links, rechts, oben oder unten wischen, um weitere Bereiche zu erreichen.
 
-Hierfuer werden Godot-Control-Nodes, Container und Anker verwendet.
-
-Falls die Skalierung der Spielwelt die Darstellung der Benutzeroberflaeche unnoetig einschraenkt, soll die UI technisch getrennt von der niedrig aufgeloesten Spielwelt dargestellt werden.
-
-Eine feste interne Aufloesung wird vorerst nicht festgelegt.
+Die Begruessung und der Hintergrund der Testszene fuellen die gesamte Flaeche aus. Die Benutzeroberflaeche wird responsiv mit Godot-Control-Nodes, Containern und Ankern aufgebaut.
 
 ### 2. Anforderungen
 
@@ -139,6 +135,7 @@ Bei der Auswahl wurden folgende Projektanforderungen beruecksichtigt:
 - Scharfe Darstellung der 2D-Pixelgrafiken.
 - Moeglichst gleichmaessige Pixelgroessen.
 - Keine Verzerrung der Spielwelt.
+- Vollbilddarstellung ohne schwarze Raender auf den Zielgeraeten.
 - Unterstuetzung unterschiedlicher Bildschirmgroessen und Seitenverhaeltnisse.
 - Responsive Benutzeroberflaechen auf Desktop und Android.
 - Gute Lesbarkeit von Texten.
@@ -146,17 +143,17 @@ Bei der Auswahl wurden folgende Projektanforderungen beruecksichtigt:
 
 ### 3. Betrachtete Moeglichkeiten
 
-**Stretch-Modus `viewport`**
+**Stretch-Modus `viewport` mit ganzzahliger Skalierung (`integer`)**
 
-Die Spielwelt wird zunaechst in einer festgelegten internen Aufloesung gerendert und anschliessend auf die verfuegbare Bildschirmflaeche skaliert.
+Die Spielwelt wird in einer festgelegten internen Aufloesung gerendert und ganzzahlig auf die Bildschirmflaeche skaliert.
 
-Dies eignet sich fuer klassische Pixel-Art-Darstellung.
+Dadurch bleiben die Pixelgroessen gleichmaessiger. Bei Fenstergroessen, die kein Vielfaches der Basisaufloesung sind, entstehen jedoch schwarze Raender. Diese Moeglichkeit wurde deshalb verworfen.
 
-**Ganzzahlige Skalierung (`integer`)**
+**Stretch-Modus `canvas_items`**
 
-Die Darstellung wird moeglichst nur mit ganzzahligen Skalierungsfaktoren vergroessert.
+Die Spielflaeche wird auf die verfuegbare Bildschirmflaeche gestreckt. In Kombination mit Aspect `expand` fuellt sie das gesamte Fenster aus und zeigt bei abweichendem Seitenverhaeltnis mehr oder weniger Spielflaeche.
 
-Dadurch bleiben die Pixelgroessen gleichmaessiger und die Pixelgrafik wirkt schaerfer.
+Diese Moeglichkeit wurde gewaehlt.
 
 **Nearest-Filterung**
 
@@ -170,25 +167,26 @@ Bei unterschiedlichen Seitenverhaeltnissen kann mehr Spielflaeche sichtbar werde
 
 ### 4. Begruendung
 
-Die Kombination aus `viewport`, ganzzahliger Skalierung und Nearest-Filterung eignet sich fuer die geplante Pixel-Art-Darstellung.
+Das Spiel soll ohne schwarze Raender im Vollbild laufen. Die Spielflaeche darf je nach Seitenverhaeltnis einen groesseren oder kleineren Ausschnitt zeigen. Dafuer eignet sich die Kombination aus `canvas_items` und `expand`.
 
-Die Einstellung `expand` unterstuetzt unterschiedliche Bildschirmformate und vermeidet eine Verzerrung der Spielwelt.
+Die Nearest-Filterung sorgt weiterhin fuer eine unverschwommene Darstellung der Pixelgrafiken.
 
-Die Benutzeroberflaeche hat zusaetzlich eigene Anforderungen an Lesbarkeit und Bedienbarkeit. Deshalb wird sie responsiv aufgebaut und bei Bedarf technisch von der niedrig aufgeloesten Spielwelt getrennt.
+Die Entscheidung wurde auf dem Samsung Galaxy S10 und dem Samsung Galaxy S24 mit einer Testszene ueberprueft. Der Hintergrund fuellte das Display aus, es traten keine schwarzen Raender auf.
 
 ### 5. Noch offene Details
 
-- Die konkrete interne Aufloesung ist noch nicht festgelegt.
+- Bei nicht ganzzahliger Skalierung koennen Pixel minimal ungleichmaessig wirken. Dies muss bei der Pixel-Art-Darstellung spaeter gesondert geprueft und gegebenenfalls geloest werden.
+- Die Basisaufloesung 1280 x 720 gilt fuer die Testszene. Ob sie fuer das Spiel uebernommen wird, entscheidet sich anhand der ersten Spielprototypen.
 - Die konkrete Anordnung und Anpassung der UI fuer unterschiedliche Bildschirmformate muss anhand von Prototypen entwickelt werden.
 - Es muss praktisch ueberprueft werden, ob eine getrennte Darstellung von Spielwelt und UI erforderlich ist.
 
 ### 6. Auswirkungen auf die Entwicklung
 
-- Die grundlegende Godot-Skalierungskonfiguration muss entsprechend umgesetzt werden.
-- Pixelgrafiken muessen mit geeigneter Filterung importiert und dargestellt werden.
+- Die Godot-Skalierungskonfiguration ist in `project.godot` umgesetzt.
+- Pixelgrafiken werden mit Nearest-Filterung dargestellt.
+- Schriftgroessen werden in den jeweiligen Szenen festgelegt und auf den Testgeraeten geprueft. Die Begruessung der Testszene verwendet eine Schriftgroesse von 48.
 - Die UI muss mit responsiven Layouts aufgebaut werden.
 - Die Darstellung muss auf unterschiedlichen Desktop- und Android-Bildschirmgroessen getestet werden.
-- Die interne Aufloesung wird erst nach ersten Prototypen festgelegt.
 
 ---
 

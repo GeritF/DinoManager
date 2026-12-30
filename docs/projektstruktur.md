@@ -53,6 +53,16 @@ ihrem fachlichen Thema abgelegt. Godot-Ressourcen, die diese Dateien
 verwenden oder Spielinhalte beschreiben, gehoeren nach `resources/`
 beziehungsweise `scenes/`.
 
+### `builds/`
+
+Enthaelt exportierte Spielversionen, derzeit die Debug-APK fuer Android
+(`DinoManager-debug.apk`) und die zugehoerige `.idsig`-Datei.
+
+Der Ordner liegt bewusst im Godot-Projektverzeichnis, damit die Exportziele
+direkt auffindbar sind. Er gehoert nicht zu den Quelldateien. Er soll
+in die `.gitignore` aufgenommen werden, damit exportierte Dateien nicht
+versioniert werden. Dies ist noch nicht umgesetzt.
+
 ### `resources/`
 
 Enthaelt wiederverwendbare Godot-Ressourcen und datenorientierte
@@ -95,6 +105,15 @@ Vorhandene Unterverzeichnisse:
 -   `main/`: Einstiegsszenen und uebergeordnete Szenen des Spiels.
 -   `park/`: Szenen fuer Parkbereiche und deren Darstellung.
 -   `ui/`: Szenen fuer Benutzeroberflaechen und Bedienelemente.
+
+Aktuell vorhandene Szene:
+
+-   `main/main.tscn`: Hauptszene des Projekts. Sie zeigt eine
+    Testansicht mit gruenem Hintergrund und einer zentrierten Begruessung.
+    Sie ist in `project.godot` als Hauptszene eingetragen
+    (`run/main_scene`). Der Aufbau ist ein Vollbild-Control mit einem
+    Hintergrund-ColorRect und einem zentrierten Label. Die Szene enthaelt
+    kein eigenes Skript.
 
 Neue Szenen werden nach ihrem fachlichen Bereich abgelegt. Szenen, die
 den Spielstart oder den uebergeordneten Szenenaufbau bilden, gehoeren
@@ -182,6 +201,10 @@ Godot verwendet Resource-UIDs, um Ressourcen unabhaengiger von ihrem
 Dateipfad referenzieren zu koennen. Zu einer Ressource oder einem Skript
 kann Godot eine separate `.uid`-Datei anlegen.
 
+Bei Szenen (`.tscn`) wird die UID direkt im Kopf der Szenendatei
+gespeichert, zum Beispiel `[gd_scene format=3 uid="uid://..."]`. Dafuer
+entsteht keine separate `.uid`-Datei.
+
 Vorhandene `.uid`-Dateien duerfen nicht als temporaere Dateien behandelt
 oder willkuerlich geloescht werden. Sie sollen zusammen mit den
 zugehoerigen Projektdateien in der Versionsverwaltung erhalten bleiben,
@@ -228,6 +251,11 @@ Projektstamm. Dauerhafte Tests sollen spaeter in einer bewusst
 festgelegten Testorganisation abgelegt werden. Eine solche Teststruktur
 ist in der aktuellen Verzeichnisstruktur noch nicht vorhanden und wird
 hiermit nicht vorweggenommen.
+
+Derzeit liegt im Projektstamm die temporaere Datei `test.gd` mit der
+zugehoerigen `test.gd.uid`. Es handelt sich um einen Test des
+Projektinhabers ohne Funktion fuer das Spiel. Sie wird entfernt, sobald
+das Projekt einen Grundstein hat (siehe `todo.md`).
 
 ## 7. Abgrenzung zu anderen Dokumenten
 
