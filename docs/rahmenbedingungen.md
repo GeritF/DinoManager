@@ -38,6 +38,182 @@ Das Projekt wird von einer Einzelperson mit ungefähr 5–10 Stunden verfügbare
 
 Technische Lösungen und Entwicklungsaufgaben sollten diesen zeitlichen Rahmen berücksichtigen und möglichst schrittweise umsetzbar sein.
 
+### 1.3 Installierte Android-Entwicklungswerkzeuge
+
+Die folgenden Werkzeuge sind auf dem Entwicklungs-PC installiert. Der dokumentierte Stand ist vom 30.12.2026.
+
+**Godot**
+
+| Bereich | Installierter Stand |
+|---|---|
+| Version | Godot 4.8.stable.official.6b1d9928d |
+| Installationspfad | `~/Apps/Godot_v4.8-stable_linux.x86_64` |
+| Ausführbarkeit | Binärdatei ist ausführbar |
+| PATH | `godot` und `godot4` sind nicht im PATH verfügbar |
+
+Godot wird derzeit direkt über die ausführbare Binärdatei gestartet.
+
+**Java Development Kit**
+
+| Bereich | Installierter Stand |
+|---|---|
+| Java | OpenJDK 21.0.13.1 |
+| Java-Compiler | javac 21.0.13.1 |
+| Java-Pfad | `/usr/bin/java` |
+| Compiler-Pfad | `/usr/bin/javac` |
+| JAVA_HOME | `/usr/lib/jvm/java-21-openjdk-amd64` |
+
+Godot 4.8 empfiehlt JDK 17. Höhere Versionen werden ebenfalls unterstützt. Die installierte Version OpenJDK 21 ist mit der verwendeten Godot-Version kompatibel. Ein Wechsel ist derzeit nicht erforderlich.
+
+**Android SDK**
+
+Das Android SDK befindet sich unter:
+
+`/home/gerit/Android/Sdk`
+
+Folgende Komponenten sind installiert:
+
+| Komponente | Installierte Version |
+|---|---|
+| Android SDK Build Tools | 36.0.0 |
+| Android SDK Build Tools | 36.1.0 |
+| Android SDK Command-line Tools | 19.0 |
+| Android SDK Command-line Tools | latest (24.0.0) |
+| Android SDK Platform Tools | 36.0.0 |
+| Android SDK Platform | Android 36, Revision 2 |
+| Android NDK | 29.0.14206865 |
+| CMake | 3.22.1 |
+
+Die Umgebungsvariable `ANDROID_HOME` verweist auf:
+
+`/home/gerit/Android/Sdk`
+
+Die installierten Komponenten entsprechen den von Godot 4.8 empfohlenen Versionen. Für die Platform Tools ist eine neuere Version verfügbar, ein Update ist derzeit jedoch nicht erforderlich.
+
+**Android Debug Bridge (ADB)**
+
+Auf dem Entwicklungs-PC sind zwei ADB-Installationen vorhanden:
+
+| Bereich | System-ADB | SDK-ADB |
+|---|---|---|
+| Version | 34.0.4-debian | 36.0.0 |
+| Pfad | `/usr/bin/adb` | `~/Android/Sdk/platform-tools/adb` |
+| Installationsquelle | Linux-Systempaket | Android SDK |
+
+Die System-ADB ist über den PATH erreichbar und wird bei der Eingabe von `adb` standardmäßig verwendet.
+
+Die SDK-eigene ADB ist zusätzlich vorhanden, wird derzeit aber nicht standardmäßig über den PATH aufgerufen.
+
+Die beiden Installationen bleiben vorerst unverändert bestehen. Eine Vereinheitlichung ist derzeit nicht vorgesehen.
+
+**Godot-Verbindung mit Java und Android SDK**
+
+Die Pfade wurden in Godot unter `Editor → Editor-Einstellungen → Exportieren → Android` überprüft.
+
+| Einstellung | Eingetragener Pfad |
+|---|---|
+| Java SDK Path | `/usr/lib/jvm/java-21-openjdk-amd64` |
+| Android SDK Path | `/home/gerit/Android/Sdk` |
+
+Beide Pfade sind korrekt und stimmen mit den installierten Werkzeugen überein.
+
+**Debug-Keystore**
+
+Ein Android-Debug-Keystore ist vorhanden und wurde erfolgreich mit `keytool` überprüft.
+
+Pfad:
+
+`/home/gerit/.local/share/Xamarin/Mono for Android/debug.keystore`
+
+Der Keystore enthält den erwarteten Eintrag `androiddebugkey`. Das Zertifikat ist bis 2056 gültig.
+
+Passwörter werden nicht in diesem Dokument gespeichert.
+
+**Godot-Exportvorlagen**
+
+Die Godot-Exportvorlagen befinden sich unter:
+
+`~/.local/share/godot/export_templates/4.8.stable/`
+
+Folgende Vorlagen sind vorhanden:
+
+- `android_release.apk`
+- `android_debug.apk`
+- `android_source.zip`
+- Linux- und Windows-Exportvorlagen
+- `icudt_godot.dat`
+
+Die Exportvorlagen sind für die installierte Godot-Version 4.8.stable vorhanden und passend eingerichtet.
+
+Die Erstellung einer Android-APK wurde damit erfolgreich durchgeführt.
+
+### 1.4 Aktueller Stand des Android-Exports
+
+Das Android-Exportprofil wurde in Godot angelegt und konfiguriert.
+
+Folgende App-Einstellungen sind festgelegt:
+
+| Einstellung | Wert |
+|---|---|
+| App-Name | DinoManager |
+| Paketname / eindeutiger Name | `de.dinomanager.app` |
+| Versionsname | `0.1.0` |
+| Versionscode | `1` |
+
+**Exportkonfiguration**
+
+| Einstellung | Wert |
+|---|---|
+| Exportformat | APK |
+| Gradle Build | Deaktiviert |
+| Native Bibliotheken komprimieren | Deaktiviert |
+| Minifizierung | Deaktiviert |
+| Minimum SDK | 24 (Android 7.0) |
+| Target SDK | Default 36 |
+| Architektur | Nur `arm64-v8a` |
+| Signierung | Android-Debug-Keystore |
+| Export With Debug | Aktiviert |
+| Ausrichtung | Landscape |
+| Immersive Mode | Aktiviert |
+| Edge to Edge | Deaktiviert |
+| Berechtigungen | Keine zusätzlichen Berechtigungen |
+| Eigenes App-Icon | Noch nicht eingerichtet |
+
+Eine Debug-APK wurde erfolgreich erstellt.
+
+Pfad der erstellten APK:
+
+`/home/gerit/DEV/4_DinoManager/dino-manager/builds/DinoManager-debug.apk`
+
+**Bisheriger Teststand**
+
+| Test | Ergebnis |
+|---|---|
+| APK-Erstellung | Erfolgreich |
+| Installation auf Samsung Galaxy S10 | Erfolgreich |
+| Start der App auf Samsung Galaxy S10 | Fehlgeschlagen, Ursache gefunden |
+| Test auf Samsung Galaxy S24 | Noch nicht durchgeführt |
+
+**Ursache für den fehlgeschlagenen App-Start**
+
+Die Android-Systemprotokolle wurden mit `adb logcat` untersucht.
+
+Dabei wurde folgende Fehlermeldung festgestellt:
+
+`Error: Can't run project: no main scene defined in the project.`
+
+Die anschließenden Meldungen zeigen, dass die Initialisierung der Godot-Engine deshalb abgebrochen wurde.
+
+Die Ursache ist somit eindeutig:
+
+Im Godot-Projekt ist noch keine Hauptszene festgelegt.
+
+Das Projekt befindet sich noch in einem frühen Entwicklungsstadium. Eine eigentliche Spielszene existiert bisher noch nicht. Die fehlende Hauptszene ist daher kein nachgewiesenes Android-Kompatibilitätsproblem.
+
+Die Erstellung und Festlegung der ersten Hauptszene erfolgt im Rahmen der eigentlichen Spielentwicklung.
+
+Die erfolgreiche APK-Erstellung und Installation bedeuten noch nicht, dass die Android-Version des Spiels bereits lauffähig ist.
+
 ## 2. Zielplattformen
 
 DinoManager soll auf folgenden Plattformen veröffentlicht werden:

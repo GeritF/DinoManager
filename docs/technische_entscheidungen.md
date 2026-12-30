@@ -281,3 +281,54 @@ Diese Details werden bei der Implementierung festgelegt.
 ### 5. Auswirkungen auf die Entwicklung
 
 Die Funktion soll frueh genug verfuegbar sein, um waehrend der Entwicklung und bei Kompatibilitaetstests auf unterschiedlichen Geraeten aussagekraeftige Informationen sammeln zu koennen.
+
+---
+
+## TD-005: Beibehaltung der parallelen ADB-Installationen
+
+**Status:** Beschlossen
+
+**Bereich:** Entwicklungsumgebung / Android-Entwicklung
+
+**System:** Linux Mint 22.3
+
+### 1. Entscheidung
+
+Die beiden auf dem Entwicklungs-PC vorhandenen ADB-Installationen bleiben unveraendert bestehen.
+
+Die Debian-Systemversion bleibt ueber den PATH die standardmaessig aufgerufene ADB-Version.
+
+Die Android-SDK-eigene ADB bleibt zusaetzlich installiert und kann bei Bedarf ueber ihren vollstaendigen Pfad aufgerufen werden.
+
+### 2. Vorhandene Installationen
+
+| Bereich | System-ADB | SDK-ADB |
+|---|---|---|
+| Version | 34.0.4-debian | 36.0.0 |
+| Pfad | `/usr/bin/adb` | `/home/gerit/Android/Sdk/platform-tools/adb` |
+| Installationsquelle | Linux-Systempaket | Android SDK |
+
+### 3. Begruendung
+
+Beide ADB-Installationen sind vorhanden und funktionsfaehig.
+
+Die System-ADB wurde bereits fuer die Erkennung des Samsung Galaxy S10, die Installation der Debug-APK und die Auswertung der Android-Systemprotokolle verwendet.
+
+Es besteht derzeit kein nachgewiesenes Problem, das eine Umstellung des PATH oder die Entfernung einer der Installationen erforderlich macht.
+
+Eine Aenderung der bestehenden Konfiguration wuerde zusaetzliche Eingriffe in die Entwicklungsumgebung bedeuten, ohne dass aktuell ein ausreichender Nutzen erkennbar ist.
+
+### 4. Auswirkungen auf die Entwicklung
+
+- Der Aufruf `adb` verwendet weiterhin standardmaessig `/usr/bin/adb`.
+- Die SDK-eigene ADB kann bei Bedarf direkt ueber `/home/gerit/Android/Sdk/platform-tools/adb` aufgerufen werden.
+- Bei moeglichen ADB-Problemen muessen die verwendeten Versionen und Pfade beruecksichtigt werden.
+- Eine spaetere Vereinheitlichung kann bei konkretem Bedarf erneut geprueft werden.
+
+### 5. Voraussetzungen fuer eine Neubewertung
+
+Eine Aenderung der ADB-Konfiguration wird nur dann in Betracht gezogen, wenn:
+
+- Kompatibilitaetsprobleme zwischen den beiden Versionen auftreten,
+- die Android-Entwicklungswerkzeuge eine bestimmte ADB-Version voraussetzen,
+- oder die parallele Installation zu konkreten Problemen bei der Entwicklung fuehrt.

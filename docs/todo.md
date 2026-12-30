@@ -22,12 +22,40 @@ Dieses Dokument enthaelt offene Entscheidungen, Implementierungsaufgaben und Bal
 - [ ] Inhaltsstruktur und Inhalt der README festlegen.
 - [ ] Vorhandene Projektdokumente auf ASCII-Schreibweise umstellen.
 - [ ] Renderer Compatibility auf den vorgesehenen Zielgeraeten testen.
-- [ ] Android-Export einrichten und testen.
+
+### Android-Export und Entwicklungsumgebung
+
+- [x] Godot 4.8 als ausfuehrbare Linux-Binaerdatei installieren.
+- [x] OpenJDK 21 installieren und Java sowie javac ueberpruefen.
+- [x] Android SDK einrichten.
+- [x] Android SDK Platform 36 installieren.
+- [x] Android SDK Build Tools 36.0.0 und 36.1.0 installieren.
+- [x] Android SDK Command-line Tools installieren.
+- [x] Android SDK Platform Tools installieren.
+- [x] Android NDK 29.0.14206865 installieren.
+- [x] CMake 3.22.1 installieren.
+- [x] Android Debug Bridge (ADB) ueberpruefen.
+- [x] Vorhandene ADB-Installationen und die ueber den PATH verwendete Version ermitteln.
+- [x] Entscheidung treffen, die beiden ADB-Installationen unveraendert zu belassen.
+- [x] Android-Debug-Keystore ueberpruefen.
+- [x] Android-Exportprofil in Godot anlegen.
+- [x] App-Name, Paketname und Versionsangaben im Exportprofil eintragen.
+- [x] Erste Android-Debug-APK erstellen.
+- [x] Samsung Galaxy S10 ueber ADB erkennen.
+- [x] Android-Debug-APK auf dem Samsung Galaxy S10 installieren.
+- [x] Godot-Exportvorlagen ueberpruefen und deren Einrichtung bestaetigen.
+- [x] Android-Java-SDK- und Android-SDK-Pfade in Godot ueberpruefen.
+- [x] Android-Exportprofil und grundlegende Exportfunktion ueberpruefen.
+- [x] Fehlerursache beim Start der App auf dem Samsung Galaxy S10 ermitteln.
+- [ ] Hauptszene erstellen und in den Projekteinstellungen als Hauptszene festlegen.
+- [ ] Erneut eine Android-Debug-APK erstellen und den erfolgreichen App-Start auf dem Samsung Galaxy S10 ueberpruefen.
+- [ ] Android-Export und App-Start auf dem Samsung Galaxy S24 testen.
 - [ ] Android-Mindestversion 7.0 und OpenGL-ES-3.0-Unterstuetzung bei Export und Tests beruecksichtigen.
+
+### Weitere Plattformen und Grundfunktionen
+
 - [ ] Windows-Build testen.
 - [ ] Linux-Build testen.
-- [ ] Godot-Exportvorlagen einrichten.
-- [ ] JDK und Android-SDK fuer den Android-Export einrichten.
 - [ ] Speichersystem ueber `user://` implementieren.
 - [ ] Speichern und Laden auf allen Zielplattformen testen.
 
@@ -65,9 +93,15 @@ Dieses Dokument enthaelt offene Entscheidungen, Implementierungsaufgaben und Bal
 - [ ] Installierte Android-Version des Samsung Galaxy S24 dokumentieren.
 - [ ] Installierte Android-Version des Samsung Galaxy S10 dokumentieren.
 - [ ] Genaue Hardwarevariante des Samsung Galaxy S10 dokumentieren.
-- [ ] Android-Export auf dem Samsung Galaxy S10 testen.
+- [x] Samsung Galaxy S10 ueber ADB erkennen.
+- [x] Android-Debug-APK auf dem Samsung Galaxy S10 installieren.
+- [x] Ursache fuer den fehlgeschlagenen App-Start auf dem Samsung Galaxy S10 ermitteln: Es ist noch keine Hauptszene festgelegt.
+- [ ] Hauptszene erstellen und festlegen.
+- [ ] App-Start auf dem Samsung Galaxy S10 erfolgreich testen.
 - [ ] Android-Export auf dem Samsung Galaxy S24 testen.
+- [ ] App-Start auf dem Samsung Galaxy S24 erfolgreich testen.
 - [ ] Darstellung und Bedienbarkeit auf beiden Android-Testgeraeten pruefen.
+- [ ] Kompatibilitaet mit Android 7.0 und OpenGL ES 3.0 ueberpruefen.
 
 ## 2. Parkuebersicht und Gebaeude
 
