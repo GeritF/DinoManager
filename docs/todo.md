@@ -1,5 +1,3 @@
-
-
 # DinoManager - ToDo
 
 Dieses Dokument enthaelt offene Entscheidungen, Implementierungsaufgaben und Balance-Tests. Bereits festgelegte Regeln werden nicht erneut als offene Designfragen behandelt.
@@ -101,11 +99,11 @@ Dieses Dokument enthaelt offene Entscheidungen, Implementierungsaufgaben und Bal
 
 ## 2. Parkuebersicht und Gebaeude
 
-- [ ] Festes Parklayout als erste spielbare Uebersicht entwerfen.
-- [ ] Positionen der fuenf Gebaeudetypen festlegen.
+- [x] Festes Parklayout als erste spielbare Uebersicht entwerfen.
+- [x] Positionen der fuenf Gebaeudetypen festlegen (vorlaeufig fuer den Prototyp).
 - [ ] Positionen und Darstellung der Gehege festlegen.
-- [ ] Wege und freie Flaechen in die Parkuebersicht integrieren.
-- [ ] Klickbare Gebaeudeoberflaechen implementieren.
+- [x] Wege und freie Flaechen in die Parkuebersicht integrieren.
+- [x] Klickbare Gebaeudeoberflaechen implementieren.
 - [ ] Gebaeudeverwaltung mit Mitarbeiterliste und Taetigkeitsauswahl umsetzen.
 - [ ] Gebaeudestufen technisch auf zehn Stufen auslegen.
 - [ ] Sichtbare Vergroesserung bei Gebaeudestufe 2 und 10 gestalten.
@@ -114,6 +112,7 @@ Dieses Dokument enthaelt offene Entscheidungen, Implementierungsaufgaben und Bal
 - [ ] Ausbauvoraussetzungen der Parkflaeche definieren.
 - [ ] Gastronomie-Freischaltung testen: alle anderen vier Gebaeude mindestens Stufe 2.
 - [ ] Pruefen, ob die maximale Mitarbeiterzahl an die Verwaltungsstufe gekoppelt werden soll.
+- [ ] Temporaeren Platzhalter "Gastronomie Stufe 0" durch eine normale gruene Wiese ersetzen, sobald passende Grafiken vorliegen. Vor der Freischaltung soll das kuenftige Gebaeude nicht erkennbar sein.
 
 ## 3. Mitarbeiterverwaltung
 
@@ -207,7 +206,7 @@ Dieses Dokument enthaelt offene Entscheidungen, Implementierungsaufgaben und Bal
 - [ ] Konkrete DNA-, Palaeontologie-, Tierpflege-, Botanik- und Mitarbeiterlevel pro Art festlegen.
 - [ ] Forschungsprojekt bei Krankheit des Forschers pausieren.
 - [ ] Nach Abschluss einer Forschung keinen automatischen Folgeauftrag starten.
-- [ ] Forschungssuebersicht und laufende Projekte darstellen.
+- [ ] Forschungsuebersicht und laufende Projekte darstellen.
 - [ ] Forschungswarteschlange als moegliche spaetere Erweiterung dokumentieren.
 
 ## 9. Arten, Gehege und Treibhaeuser
@@ -244,7 +243,7 @@ Dieses Dokument enthaelt offene Entscheidungen, Implementierungsaufgaben und Bal
 - [ ] Gebaeudeverwaltung gestalten.
 - [ ] Mitarbeiteruebersicht gestalten.
 - [ ] Taetigkeitsauswahl gestalten.
-- [ ] Forschungssuebersicht gestalten.
+- [ ] Forschungsuebersicht gestalten.
 - [ ] Artenuebersicht gestalten.
 - [ ] Erfolgsuebersicht gestalten.
 - [ ] Besucher- und Wirtschaftsstatistiken gestalten.
@@ -256,6 +255,11 @@ Dieses Dokument enthaelt offene Entscheidungen, Implementierungsaufgaben und Bal
 - [ ] Responsive Layouts fuer unterschiedliche Android-Aufloesungen und Seitenverhaeltnisse testen.
 - [ ] Touchbedienbarkeit und ausreichende Groesse der UI-Elemente auf Android testen.
 - [ ] Lesbarkeit der UI bei unterschiedlichen Darstellungs- und Skalierungsbedingungen pruefen.
+- [ ] Eigenes Dokument `docs/bildressourcen.md` erstellen, das saemtliche benoetigten Grafiken des Spiels systematisch erfasst:
+  - Gebaeude mit allen zehn Ausbaustufen, Parkflaeche, Gehege, Treibhaeuser, Wege, Vegetation und weitere Umgebungselemente
+  - Umfangsorientierung: 5 Gebaeudetypen mit jeweils 10 unterschiedlichen Stufenabbildungen, insgesamt 50 Gebaeudeabbildungen
+  - Auch die Parkflaeche benoetigt unterschiedliche Darstellungen fuer ihre Ausbaustufen
+  - Konkrete Abmessungen, Gestaltungsdetails und technische Anforderungen sind noch offen
 
 ## 12. Offline-Fortschritt und Tests
 
@@ -270,8 +274,8 @@ Dieses Dokument enthaelt offene Entscheidungen, Implementierungsaufgaben und Bal
 
 ## 13. Erster spielbarer Prototyp
 
-- [ ] Parkuebersicht mit den fuenf Gebaeudetypen als Platzhalter erstellen.
-- [ ] Gebaeude anklickbar machen.
+- [x] Parkuebersicht mit den fuenf Gebaeudetypen als Platzhalter erstellen.
+- [x] Gebaeude anklickbar machen.
 - [ ] Mitarbeiter einstellen und zuweisen.
 - [ ] Personalbindung und Freigabe implementieren.
 - [ ] Erste Forschung implementieren.
@@ -283,5 +287,3 @@ Dieses Dokument enthaelt offene Entscheidungen, Implementierungsaufgaben und Bal
 - [ ] Erste Offline-Berechnung implementieren.
 - [ ] Den vollstaendigen ersten Spielfortschritt vom Start bis zur Einstellung des zweiten Mitarbeiters testen.
 - [ ] Spielstart ohne erforschte Pflanzen und ohne regulaeres Treibhaus testen: Die Pflegestation versorgt Plateosaurus und eine weitere, vom Spieler frei waehlbare Pflanzenfresserart, sodass der erste Dinosaurier gehalten und der Park fuer Gaeste geoeffnet werden kann.
-
-

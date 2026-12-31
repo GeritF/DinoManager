@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/buildings/park_building.gd" id="1"]
+
+[node name="ParkBuilding" type="Button"]
+offset_right = 128.0
+offset_bottom = 128.0
+script = ExtResource("1")

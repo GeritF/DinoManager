@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/park/park_overview.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/buildings/park_building.tscn" id="2"]
+[ext_resource type="Resource" path="res://resources/buildings/administration.tres" id="d0"]
+[ext_resource type="Resource" path="res://resources/buildings/care_station.tres" id="d1"]
+[ext_resource type="Resource" path="res://resources/buildings/research_station.tres" id="d2"]
+[ext_resource type="Resource" path="res://resources/buildings/park_area.tres" id="d3"]
+[ext_resource type="Resource" path="res://resources/buildings/gastronomy.tres" id="d4"]
+
+[node name="ParkOverview" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Buildings" type="Node2D" parent="."]
+
+[node name="Verwaltung" parent="Buildings" instance=ExtResource("2")]
+definition = ExtResource("d0")
+
+[node name="Pflegestation" parent="Buildings" instance=ExtResource("2")]
+definition = ExtResource("d1")
+
+[node name="Forschungsstation" parent="Buildings" instance=ExtResource("2")]
+definition = ExtResource("d2")
+
+[node name="Parkflaeche" parent="Buildings" instance=ExtResource("2")]
+definition = ExtResource("d3")
+
+[node name="Gastronomie" parent="Buildings" instance=ExtResource("2")]
+definition = ExtResource("d4")
+
+[node name="Hud" type="CanvasLayer" parent="."]
+
+[node name="InfoLabel" type="Label" parent="Hud"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -56.0
+offset_right = 600.0
+offset_bottom = -16.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "Gebaeude antippen"
