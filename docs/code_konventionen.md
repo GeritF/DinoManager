@@ -7,8 +7,9 @@ Diese Regeln gelten fuer den Quellcode und die technische Dokumentation des Proj
 - Programmiersprache: GDScript fuer Godot 4.
 - Bezeichner im Quellcode sind Englisch.
 - Kommentare und technische Dokumentation sind Deutsch.
-- Quelltexte, Kommentare und Dokumentation verwenden ausschliesslich ASCII-Zeichen.
-- Umlaute werden ausgeschrieben: ae, oe, ue, ss.
+- Quelltexte, Kommentare und technische Dokumentation verwenden ausschliesslich ASCII-Zeichen.
+- Umlaute werden in technischen Inhalten ausgeschrieben: ae, oe, ue, ss.
+- Sichtbare Texte innerhalb des Spiels verwenden die korrekte deutsche Rechtschreibung einschliesslich Umlauten und des Zeichens fuer scharfes S.
 - Dateien werden als UTF-8 ohne BOM gespeichert.
 - Zeilenenden sind LF.
 - Jede Datei endet mit einem Zeilenumbruch.
@@ -19,7 +20,7 @@ Diese Regeln gelten fuer den Quellcode und die technische Dokumentation des Proj
 - Einrueckung mit zwei Leerzeichen, keine Tabs.
 - Maximale Zeilenlaenge: 100 Zeichen.
 - Kuerzere Zeilen sind vorzuziehen, sofern die Lesbarkeit davon profitiert.
-- Rider soll die `.editorconfig`-Einstellungen verwenden.
+- Die Formatierungseinstellungen in `.editorconfig` sind verbindlich und sollen von Rider verwendet werden.
 - Formatierungen sollen projektweit einheitlich bleiben.
 
 ## 3. Namenskonventionen
@@ -39,8 +40,8 @@ Private Variablen und Funktionen beginnen mit einem Unterstrich.
 
 ## 4. GDScript
 
-- Variablen und Funktionsparameter sollen moeglichst explizit typisiert werden.
-- Funktionen sollen einen expliziten Rueckgabetyp besitzen.
+- Variablen und Funktionsparameter sollen nach Moeglichkeit explizit typisiert werden.
+- Funktionen sollen nach Moeglichkeit einen expliziten Rueckgabetyp besitzen.
 - Godot-Callbacks wie `_ready()` und `_process()` behalten ihre vorgeschriebenen Namen.
 - Strings verwenden bevorzugt doppelte Anfuehrungszeichen.
 - Bedingungen und Schleifen werden durch Einrueckung strukturiert.
@@ -74,10 +75,10 @@ Beispiele:
 - Globale Autoloads werden nur eingesetzt, wenn ein zentraler Zugriff tatsaechlich erforderlich ist.
 - Neue Funktionen sollen die bestehende Projektstruktur beruecksichtigen.
 - Unnoetige Abhaengigkeiten und vorzeitige Verallgemeinerungen werden vermieden.
-- Benutzeroberflaechen muessen unterschiedliche Bildschirm- und Fenstergroessen sowie Seitenverhaeltnisse unterstuetzen.
+- Benutzeroberflaechen sollen sich flexibel an unterschiedliche Bildschirmgroessen und Seitenverhaeltnisse anpassen.
 - Fuer flexible Layouts sollen Godot-Container, Anker und geeignete Layoutmechanismen verwendet werden.
 - Feste Bildschirmkoordinaten und unnoetig starre Groessenangaben sind zu vermeiden.
-- Die Benutzeroberflaeche darf nicht von einer bestimmten internen Aufloesung ausgehen.
+- Die festgelegte Basisaufloesung darf als Layoutgrundlage dienen. Die Benutzeroberflaeche darf jedoch nicht ausschliesslich von dieser Aufloesung ausgehen.
 - Pixelgrafiken sollen moeglichst scharf und ohne Verzerrungen dargestellt werden.
 - PC- und Mobilansichten duerfen bei Bedarf unterschiedliche Layouts verwenden, sollen aber dieselben grundlegenden Spielfunktionen bereitstellen.
 
@@ -91,8 +92,10 @@ Beispiele:
 
 - Vor groesseren Implementierungen wird der geplante Ansatz besprochen.
 - Groessere Arbeiten werden in kleine, nachvollziehbare Schritte aufgeteilt.
+- Vor Aenderungen werden die betroffenen Dateien und relevante Zusammenhaenge geprueft.
 - Bestehende Entscheidungen und Projektdokumente sind zu beruecksichtigen.
 - Unsicherheiten und Annahmen muessen kenntlich gemacht werden.
+- Vorgeschlagene Aenderungen werden erst nach ausdruecklicher Freigabe durch den Projektinhaber umgesetzt.
 - Codeaenderungen werden mit Dateipfad und Zweck beschrieben.
 - Vollstaendige Dateien werden bereitgestellt, wenn dies fuer eine sichere Uebernahme sinnvoll ist.
 - Der Projektinhaber fuehrt die Commits selbst aus.

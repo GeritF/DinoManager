@@ -1,302 +1,243 @@
-# Technische Rahmenbedingungen – DinoManager
-
-Dieses Dokument beschreibt die technischen Voraussetzungen und Rahmenbedingungen für die Entwicklung von DinoManager. Es ergänzt den allgemeinen Projektkontext und dient als Grundlage für technische Entscheidungen.
+# Technische Rahmenbedingungen - DinoManager
 
 ## 1. Entwicklungsumgebung
 
-| Bereich | Festlegung |
-|---|---|
-| Betriebssystem | Linux Mint 22.3 |
-| Kernel | Linux 7.0.0-56-generic |
-| Architektur | x86_64 |
-| Entwicklungsumgebung | JetBrains Rider |
-| Engine | Godot 4 |
-| Programmiersprache | GDScript |
+### 1.1 Betriebssystem und Entwicklungswerkzeuge
 
-### 1.1 Hardware des Entwicklungs-PCs
+- Betriebssystem: Linux Mint 22.3
+- Kernel: Linux 7.0.0-56-generic
+- Architektur: x86_64
+- IDE: JetBrains Rider
+- Game Engine: Godot 4.8
+- Programmiersprache: GDScript
 
-| Komponente | Hardware |
-|---|---|
-| CPU | Intel Core i7-6700T @ 2,80 GHz |
-| CPU-Kerne | 4 Kerne / 8 Threads |
-| GPU | NVIDIA GeForce GTX 1070 |
-| Grafiktreiber | NVIDIA 580.196.11 |
-| Arbeitsspeicher | 32 GB |
-| OpenGL | Version 4.6 |
-| Vulkan-Instance-Version | 1.3.275 |
-| Vulkan-API-Version der NVIDIA-GPU | 1.4.312 |
+### 1.2 Hardware des Entwicklungsrechners
 
-Die Hardware ist für die Entwicklung eines 2D-Spiels mit Godot 4 ausreichend.
+- Prozessor: Intel Core i7-6700T @ 2.80 GHz
+- Prozessorkerne: 4 Kerne / 8 Threads
+- Grafikkarte: NVIDIA GeForce GTX 1070
+- Grafiktreiber: 580.196.11
+- Arbeitsspeicher: 32 GB
+- OpenGL-Version: 4.6
+- Vulkan-Instanzversion: 1.3.275
+- Vulkan-API-Version der NVIDIA-GPU: 1.4.312
+- Der separat verfuegbare Grafikspeicher wurde noch nicht ermittelt.
 
-Der Entwicklungs-PC unterstützt sowohl OpenGL als auch Vulkan. Die Auswahl des Renderers richtet sich daher primär nach den Anforderungen der Zielplattformen und nicht nach einer Einschränkung des Entwicklungsrechners.
+### 1.3 Entwicklungsumfang
 
-Hinweis: Die tatsächlich verfügbare Grafikspeicherkapazität wurde noch nicht separat ermittelt.
+Das Projekt wird von einer Person entwickelt.
 
-### 1.2 Entwicklungszeit
+- Verfuegbare Entwicklungszeit: ungefaehr 5 bis 10 Stunden pro Woche.
 
-Das Projekt wird von einer Einzelperson mit ungefähr 5–10 Stunden verfügbarer Entwicklungszeit pro Woche umgesetzt.
+### 1.4 Godot-Installation
 
-Technische Lösungen und Entwicklungsaufgaben sollten diesen zeitlichen Rahmen berücksichtigen und möglichst schrittweise umsetzbar sein.
+- Godot-Version: 4.8.stable.official.6b1d9928d
+- Installationspfad: `~/Apps/Godot_v4.8-stable_linux.x86_64`
+- Godot ist nicht in der PATH-Umgebungsvariable eingetragen.
+- Die Export-Templates fuer Godot 4.8 sind installiert.
 
-### 1.3 Installierte Android-Entwicklungswerkzeuge
+### 1.5 Java und Android-SDK
 
-Die folgenden Werkzeuge sind auf dem Entwicklungs-PC installiert. Der dokumentierte Stand ist vom 30.12.2026.
+- OpenJDK-Version: 21.0.13.1
+- Godot empfiehlt fuer Android-Exporte JDK 17. Die verwendete Version 21 wird ebenfalls unterstuetzt.
+- Android-SDK-Pfad: `/home/gerit/Android/Sdk`
+- `ANDROID_HOME` verweist auf diesen SDK-Pfad.
 
-**Godot**
+Installierte Android-Komponenten:
 
-| Bereich | Installierter Stand |
-|---|---|
-| Version | Godot 4.8.stable.official.6b1d9928d |
-| Installationspfad | `~/Apps/Godot_v4.8-stable_linux.x86_64` |
-| Ausführbarkeit | Binärdatei ist ausführbar |
-| PATH | `godot` und `godot4` sind nicht im PATH verfügbar |
+- Android Build Tools: 36.0.0 und 36.1.0
+- Android Command-line Tools: 19.0 und 24.0
+- Android Platform Tools: 36.0.0
+- Android Platform: 36, Revision 2
+- Android NDK: 29.0.14206865
+- CMake: 3.22.1
 
-Godot wird derzeit direkt über die ausführbare Binärdatei gestartet.
+Es sind zwei ADB-Installationen vorhanden:
 
-**Java Development Kit**
+- System-ADB: Version 34.0.4-debian unter `/usr/bin/adb`
+- SDK-ADB: `~/Android/Sdk/platform-tools/adb`, Version 36.0.0
 
-| Bereich | Installierter Stand |
-|---|---|
-| Java | OpenJDK 21.0.13.1 |
-| Java-Compiler | javac 21.0.13.1 |
-| Java-Pfad | `/usr/bin/java` |
-| Compiler-Pfad | `/usr/bin/javac` |
-| JAVA_HOME | `/usr/lib/jvm/java-21-openjdk-amd64` |
+Der System-ADB ist in der PATH-Umgebungsvariable eingetragen. Beide Installationen bleiben vorerst erhalten.
 
-Godot 4.8 empfiehlt JDK 17. Höhere Versionen werden ebenfalls unterstützt. Die installierte Version OpenJDK 21 ist mit der verwendeten Godot-Version kompatibel. Ein Wechsel ist derzeit nicht erforderlich.
+In Godot sind folgende Pfade fuer den Android-Export hinterlegt:
 
-**Android SDK**
+- Java SDK Path: verwendete OpenJDK-Installation
+- Android SDK Path: `/home/gerit/Android/Sdk`
 
-Das Android SDK befindet sich unter:
+### 1.6 Android-Signierung
 
-`/home/gerit/Android/Sdk`
+- Verwendet wird der Android-Debug-Keystore.
+- Keystore-Pfad: der in der Godot-Exportkonfiguration hinterlegte Debug-Keystore.
+- Schluesselname: `androiddebugkey`
+- Das Zertifikat ist bis 2056 gueltig.
+- Passwoerter werden nicht in der Projektdokumentation gespeichert.
 
-Folgende Komponenten sind installiert:
+### 1.7 Android-Exportprofil
 
-| Komponente | Installierte Version |
-|---|---|
-| Android SDK Build Tools | 36.0.0 |
-| Android SDK Build Tools | 36.1.0 |
-| Android SDK Command-line Tools | 19.0 |
-| Android SDK Command-line Tools | latest (24.0.0) |
-| Android SDK Platform Tools | 36.0.0 |
-| Android SDK Platform | Android 36, Revision 2 |
-| Android NDK | 29.0.14206865 |
-| CMake | 3.22.1 |
+Aktuelle Einstellungen des Android-Exportprofils:
 
-Die Umgebungsvariable `ANDROID_HOME` verweist auf:
+- App-Name: DinoManager
+- Paketname: `de.dinomanager.app`
+- Versionsname: 0.1.0
+- Versionscode: 1
+- Exportformat: APK
+- Gradle-Build: deaktiviert
+- Komprimierung nativer Bibliotheken: deaktiviert
+- Minifizierung: deaktiviert
+- Minimum SDK: 24 (Android 7.0)
+- Target SDK: Standardwert 36
+- Architektur: arm64-v8a
+- Signierung: Debug-Keystore
+- Export With Debug: aktiviert
+- Ausrichtung: Landscape
+- Immersive Mode: aktiviert
+- Edge-to-Edge: deaktiviert
+- Zusaetzliche Berechtigungen: keine
+- Eigenes App-Symbol: noch nicht eingerichtet
 
-`/home/gerit/Android/Sdk`
+Die APK-Dateien werden im Projektverzeichnis `builds/` abgelegt. Das Verzeichnis muss noch in die `.gitignore` aufgenommen werden.
 
-Die installierten Komponenten entsprechen den von Godot 4.8 empfohlenen Versionen. Für die Platform Tools ist eine neuere Version verfügbar, ein Update ist derzeit jedoch nicht erforderlich.
-
-**Android Debug Bridge (ADB)**
-
-Auf dem Entwicklungs-PC sind zwei ADB-Installationen vorhanden:
-
-| Bereich | System-ADB | SDK-ADB |
-|---|---|---|
-| Version | 34.0.4-debian | 36.0.0 |
-| Pfad | `/usr/bin/adb` | `~/Android/Sdk/platform-tools/adb` |
-| Installationsquelle | Linux-Systempaket | Android SDK |
-
-Die System-ADB ist über den PATH erreichbar und wird bei der Eingabe von `adb` standardmäßig verwendet.
-
-Die SDK-eigene ADB ist zusätzlich vorhanden, wird derzeit aber nicht standardmäßig über den PATH aufgerufen.
-
-Die beiden Installationen bleiben vorerst unverändert bestehen. Eine Vereinheitlichung ist derzeit nicht vorgesehen.
-
-**Godot-Verbindung mit Java und Android SDK**
-
-Die Pfade wurden in Godot unter `Editor → Editor-Einstellungen → Exportieren → Android` überprüft.
-
-| Einstellung | Eingetragener Pfad |
-|---|---|
-| Java SDK Path | `/usr/lib/jvm/java-21-openjdk-amd64` |
-| Android SDK Path | `/home/gerit/Android/Sdk` |
-
-Beide Pfade sind korrekt und stimmen mit den installierten Werkzeugen überein.
-
-**Debug-Keystore**
-
-Ein Android-Debug-Keystore ist vorhanden und wurde erfolgreich mit `keytool` überprüft.
-
-Pfad:
-
-`/home/gerit/.local/share/Xamarin/Mono for Android/debug.keystore`
-
-Der Keystore enthält den erwarteten Eintrag `androiddebugkey`. Das Zertifikat ist bis 2056 gültig.
-
-Passwörter werden nicht in diesem Dokument gespeichert.
-
-**Godot-Exportvorlagen**
-
-Die Godot-Exportvorlagen befinden sich unter:
-
-`~/.local/share/godot/export_templates/4.8.stable/`
-
-Folgende Vorlagen sind vorhanden:
-
-- `android_release.apk`
-- `android_debug.apk`
-- `android_source.zip`
-- Linux- und Windows-Exportvorlagen
-- `icudt_godot.dat`
-
-Die Exportvorlagen sind für die installierte Godot-Version 4.8.stable vorhanden und passend eingerichtet.
-
-Die Erstellung einer Android-APK wurde damit erfolgreich durchgeführt.
-
-### 1.4 Aktueller Stand des Android-Exports
-
-Das Android-Exportprofil wurde in Godot angelegt und konfiguriert.
-
-Folgende App-Einstellungen sind festgelegt:
-
-| Einstellung | Wert |
-|---|---|
-| App-Name | DinoManager |
-| Paketname / eindeutiger Name | `de.dinomanager.app` |
-| Versionsname | `0.1.0` |
-| Versionscode | `1` |
-
-**Exportkonfiguration**
-
-| Einstellung | Wert |
-|---|---|
-| Exportformat | APK |
-| Gradle Build | Deaktiviert |
-| Native Bibliotheken komprimieren | Deaktiviert |
-| Minifizierung | Deaktiviert |
-| Minimum SDK | 24 (Android 7.0) |
-| Target SDK | Default 36 |
-| Architektur | Nur `arm64-v8a` |
-| Signierung | Android-Debug-Keystore |
-| Export With Debug | Aktiviert |
-| Ausrichtung | Landscape |
-| Immersive Mode | Aktiviert |
-| Edge to Edge | Deaktiviert |
-| Berechtigungen | Keine zusätzlichen Berechtigungen |
-| Eigenes App-Icon | Noch nicht eingerichtet |
-
-Die Debug-APK wird im Projektordner unter `builds/` abgelegt. Der Ordner soll in die Dokumentation aufgenommen und in die `.gitignore` eingetragen werden (siehe ToDo).
-
-Pfad der aktuell erstellten APK:
+Aktueller APK-Pfad:
 
 `/home/gerit/DEV/4_DinoManager/dino-manager/builds/DinoManager-debug.apk`
 
-**Teststand**
-
-| Test | Ergebnis |
-|---|---|
-| APK-Erstellung | Erfolgreich |
-| Installation auf Samsung Galaxy S10 | Erfolgreich |
-| Start der App auf Samsung Galaxy S10 | Erfolgreich (Testszene mit grünem Hintergrund und Begrüßung) |
-| Installation auf Samsung Galaxy S24 | Erfolgreich |
-| Start der App auf Samsung Galaxy S24 | Erfolgreich (Testszene mit grünem Hintergrund und Begrüßung) |
-
-Auf beiden Geräten wurden ohne schwarze Ränder im Vollbild dargestellt. Die Schriftgröße der Begrüßung wurde auf dem S10 als gut lesbar bewertet.
-
-**Historie: Fehlerursache beim ersten Start auf dem Galaxy S10**
-
-Die Android-Systemprotokolle wurden zunächst mit `adb logcat` untersucht.
-
-Dabei wurde folgende Fehlermeldung festgestellt:
-
-`Error: Can't run project: no main scene defined in the project.`
-
-Die Ursache war eindeutig: Im Godot-Projekt war noch keine Hauptszene festgelegt. Das war kein Android-Kompatibilitätsproblem. Die Hauptszene `res://scenes/main/main.tscn` ist inzwischen festgelegt, der Start auf beiden Testgeräten war erfolgreich.
-
 ## 2. Zielplattformen
 
-DinoManager soll auf folgenden Plattformen veröffentlicht werden:
+DinoManager soll auf folgenden Plattformen laufen:
 
 - Linux
 - Windows
 - Android
 
-Android ist eine vollwertige Zielplattform und wird von Beginn an bei technischen Entscheidungen berücksichtigt.
-
-Eine möglichst breite Gerätekompatibilität ist ausdrücklich erwünscht.
+Android wird von Beginn an als vollwertige Zielplattform beruecksichtigt. Eine breite Kompatibilitaet mit Android-Geraeten ist ein Entwicklungsziel.
 
 ### 2.1 Android-Mindestanforderungen
 
-Als Mindestversion für Android ist Android 7.0 festgelegt.
+Die durch die verwendete Gameengine bereits erzwungene Mindestanforderung an die Android-Version ist **Android 7.0**.
 
-Diese Vorgabe basiert auf der Verwendung des Godot-Compatibility-Renderers. Das jeweilige Gerät muss außerdem OpenGL ES 3.0 unterstützen.
+Diese Angabe beschreibt die technische Untergrenze der Engine beziehungsweise der Exportkonfiguration. Sie ist **nicht durch einen praktischen Test auf Android 7.0 nachgewiesen** und darf nicht als Garantie verstanden werden, dass das Spiel auf jedem Geraet mit Android 7.0 laeuft.
 
-Die Android-Version allein garantiert keine vollständige Kompatibilität. Die tatsächliche Unterstützung muss durch Exporte und Tests auf realen Geräten überprüft werden.
+Fuer Android wird ausserdem Unterstuetzung fuer **OpenGL ES 3.0** vorausgesetzt. Ein Geraet muss daher sowohl eine geeignete Android-Version als auch die erforderliche Grafik-API unterstuetzen.
 
-Die konkreten Hardwareanforderungen werden im Verlauf der Entwicklung anhand der verfügbaren Testgeräte und weiterer Kompatibilitätstests überprüft.
+Die tatsaechliche Kompatibilitaet wird im Rahmen der festgelegten Tests auf den vorhandenen Testgeraeten beurteilt.
 
-## 3. Android-Testgeräte
+Ein Testgeraet mit Android 7.0 ist nicht vorgesehen. Die Mindestversion wird daher als durch die Engine vorgegebene technische Anforderung dokumentiert, nicht als praktisch getestete Mindestversion.
 
-Für die Entwicklung und Kompatibilitätstests stehen folgende Geräte zur Verfügung:
+## 3. Testgeraete und Testumfang
 
-| Gerät | Einsatzzweck |
-|---|---|
-| Samsung Galaxy S24 | Tests auf moderner Android-Hardware |
-| Samsung Galaxy S10 | Tests auf älterer Android-Hardware |
+### 3.1 Festgelegte Android-Testgeraete
 
-Das Galaxy S10 dient als wichtiger Referenzpunkt für die Kompatibilität mit älteren Geräten.
+Fuer die Android-Tests werden ausschliesslich die folgenden vorhandenen Geraete eingeplant:
 
-Die genaue Hardwarevariante des Galaxy S10 sowie die installierten Android-Versionen der Testgeräte müssen noch dokumentiert werden.
+| Angabe | Samsung Galaxy S10 | Samsung Galaxy S24 |
+|---|---|---|
+| Produktname | Galaxy S10 | Galaxy S24 |
+| Modellnummer | SM-G973F/DS | SM-S921B/DS |
+| Android-Version | 12 | 17 |
+| Einordnung | Aelteres Referenzgeraet | Neueres Referenzgeraet |
 
-Die Testgeräte dienen zur Überprüfung der Kompatibilität. Erfolgreiche Tests auf diesen Geräten sind keine Garantie für die Kompatibilität mit allen Android-Geräten.
+Das Galaxy S10 dient als Referenz fuer aeltere Android-Hardware. Das Galaxy S24 dient als Referenz fuer ein neueres Geraet.
 
-## 4. Grafik und Darstellung
+### 3.2 Entwicklungs- und Testplattformen
 
-Für die grafische Umsetzung gelten folgende Anforderungen:
+Die vorgesehenen Testplattformen sind:
 
-- 2D-Pixel-Art
-- Möglichst scharfe und unverzerrte Darstellung der Pixelgrafiken
-- Unterstützung unterschiedlicher Bildschirmauflösungen und Seitenverhältnisse
-- Responsive Benutzeroberflächen für Desktop und Android
-- Berücksichtigung von Touchbedienung auf Mobilgeräten
-- Vollbilddarstellung ohne schwarze Ränder
+- Linux auf dem Entwicklungsrechner
+- Samsung Galaxy S10
+- Samsung Galaxy S24
 
-### 4.1 Skalierung der Spielgrafik
+Weitere Geraete oder Android-Versionen sind derzeit nicht Teil des geplanten Testumfangs. Falls sich im Verlauf der Entwicklung konkrete Kompatibilitaetsprobleme oder zusaetzliche Anforderungen ergeben, kann der Testumfang spaeter erweitert werden.
 
-Für die Darstellung der Spielwelt ist folgende Skalierungsstrategie festgelegt (siehe TD-002):
+Es ist nicht vorgesehen, vorsorglich eine umfangreiche Testmatrix mit zahlreichen Geraeten und Android-Versionen aufzubauen.
 
-- Godot-Stretch-Modus `canvas_items`
-- Aspect-Einstellung `expand`
-- Nearest-Filterung für Pixelgrafiken als Standard-Texturfilter
-- Basisauflösung 1280 x 720
+### 3.3 Dokumentation von Testergebnissen
 
-Das Spiel läuft im Vollbild. Die Spielfläche füllt das Display vollständig aus. Je nach Seitenverhältnis sieht der Spieler einen größeren oder kleineren Ausschnitt und muss gegebenenfalls wischen, um weitere Bereiche zu erreichen.
+In der Projektdokumentation werden durchgefuehrte und erfolgreiche Tests festgehalten. Dabei wird beschrieben, was konkret getestet wurde und welches Ergebnis erzielt wurde.
 
-Die ganzzahlige Skalierung (`integer`) mit dem Stretch-Modus `viewport` wurde verworfen, weil sie bei nicht passenden Fenstergrößen schwarze Ränder erzeugt.
+Eine vollstaendige Auflistung aller nicht getesteten Faelle wird bewusst nicht gefuehrt. Eine solche Liste waere grundsaetzlich beliebig erweiterbar und wuerde keinen angemessenen Informationsgewinn bieten.
 
-Nearest-Filterung sorgt weiterhin für eine unverschwommene Darstellung der Pixelgrafiken. Pixelgrößen können dadurch bei nicht ganzzahliger Skalierung minimal ungleichmäßig wirken. Dies wird bei der Pixel-Art-Darstellung gesondert geprüft.
+Aus einem dokumentierten erfolgreichen Test darf nur auf das geschlossen werden, was tatsaechlich getestet wurde. Beispielsweise belegen erfolgreiche Tests auf dem Galaxy S10 und S24 die Funktion auf diesen beiden Geraeten, nicht automatisch die Kompatibilitaet mit allen Android-Geraeten.
 
-Die Basisauflösung gilt für die Testszene. Ob sie für das Spiel übernommen wird, entscheidet sich anhand erster Prototypen.
+Die Tests erfolgen im normalen Entwicklungsablauf anhand der jeweils entwickelten Funktionen. Es ist nicht vorgesehen, nach jeder noch so kleinen Aenderung eine umfangreiche, vollstaendige Testreihe zu wiederholen. Zum Abschluss der Entwicklung koennen die wesentlichen Funktionen nochmals zusammenhaengend und ausfuehrlicher getestet werden.
 
-### 4.2 Benutzeroberfläche
+### 3.4 Bisherige erfolgreiche Android-Tests
 
-Die Benutzeroberfläche muss sich an unterschiedliche Bildschirmgrößen und Seitenverhältnisse anpassen.
+Folgende Tests wurden bereits erfolgreich durchgefuehrt:
 
-Hierfür sollen Godot-Control-Nodes, Container und Anker für ein responsives Layout verwendet werden.
+| Test | Galaxy S10 | Galaxy S24 |
+|---|---|---|
+| APK erstellt | erfolgreich | erfolgreich |
+| APK installiert | erfolgreich | erfolgreich |
+| App gestartet | erfolgreich | erfolgreich |
+| Einfache Testszenenanzeige | erfolgreich | erfolgreich |
+| Vollbilddarstellung ohne schwarze Balken | erfolgreich | erfolgreich |
+| Lesbarkeit der Begruessungsanzeige | erfolgreich | erfolgreich |
 
-Texte müssen lesbar und Bedienelemente ausreichend groß und gut bedienbar bleiben. Auf Android ist insbesondere die Touchbedienung zu berücksichtigen.
+Bei den bisherigen Tests wurde eine einfache Testszenenanzeige mit grünem Hintergrund und Begruessungstext verwendet.
 
-Die Skalierungsstrategie für Spielgrafik und Benutzeroberfläche muss so gestaltet werden, dass beide Bereiche ihren jeweiligen Darstellungsanforderungen gerecht werden.
+Beim ersten Start auf dem Galaxy S10 trat zunaechst ein Fehler auf, weil keine Hauptszene festgelegt war. Nach dem Eintragen von `res://scenes/main/main.tscn` als Hauptszene konnte die App erfolgreich gestartet werden.
 
-Schriftgrößen werden in den jeweiligen Szenen festgelegt und auf den Testgeräten geprüft. Die Begrüßung der Testszene verwendet die Schriftgröße 48.
+Die Android-Exportumgebung gilt als eingerichtet. APK-Erstellung, Installation und Start wurden auf beiden genannten Geraeten erfolgreich durchgefuehrt.
 
-Falls die Skalierung der Spielwelt die Darstellung der Benutzeroberfläche unnötig einschränkt, soll die UI technisch getrennt von der niedrig aufgelösten Spielwelt dargestellt werden.
+## 4. Grafik- und Darstellungsanforderungen
 
-Die konkrete Umsetzung und die Notwendigkeit einer solchen Trennung werden anhand erster Prototypen überprüft.
+### 4.1 Grundsaetzliche Anforderungen
 
-## 5. Technische Grundsätze
+DinoManager verwendet eine Pixel-Art-Darstellung.
 
-Bei technischen Entscheidungen gelten folgende Prioritäten:
+Daraus ergeben sich folgende Anforderungen:
 
-1. Breite Kompatibilität mit den vorgesehenen Zielplattformen.
-2. Stabilität und Wartbarkeit.
-3. Möglichst geringe technische Komplexität.
-4. Berücksichtigung älterer Android-Geräte.
-5. Vermeidung unnötiger Hardwareanforderungen.
-6. Schrittweise Erweiterbarkeit.
+- Pixelgrafiken sollen moeglichst scharf und unverzerrt dargestellt werden.
+- Die Darstellung soll auf unterschiedlichen Bildschirmaufloesungen funktionieren.
+- Unterschiedliche Seitenverhaeltnisse muessen beruecksichtigt werden.
+- Die Benutzeroberflaeche muss sich an die verfuegbare Bildschirmflaeche anpassen.
+- Die Darstellung muss sowohl auf Desktop-Systemen als auch auf Android-Geraeten funktionieren.
+- Die Bedienung auf Android muss fuer Touch-Eingaben geeignet sein.
+- Die Vollbilddarstellung soll den verfuegbaren Bildschirm ausfuellen und keine ungewollten schwarzen Balken erzeugen.
 
-Technische Entscheidungen sollen sich an den tatsächlichen Anforderungen des Spiels orientieren und keine unnötigen Abhängigkeiten von leistungsfähiger Hardware oder speziellen Grafikfunktionen schaffen.
+### 4.2 Aufloesung und Skalierung
+
+Die Entwicklung und die ersten Tests erfolgen mit einer Basisaufloesung von **1280 x 720**.
+
+Diese Aufloesung dient als Ausgangspunkt fuer die Gestaltung und Entwicklung. Sie ist keine feste interne Aufloesung und keine Mindestanforderung fuer das fertige Spiel.
+
+Das fertige Spiel muss auf unterschiedlichen Bildschirmaufloesungen, Fenstergroessen und Seitenverhaeltnissen funktionieren. Die Darstellung und insbesondere die Benutzeroberflaeche muessen sich flexibel an die jeweils verfuegbare Bildschirmflaeche anpassen.
+
+Die konkrete Darstellung kann je nach Seitenverhaeltnis unterschiedlich viel von der Spielwelt zeigen. Die Benutzeroberflaeche muss dabei weiterhin sinnvoll angeordnet und bedienbar bleiben.
+
+Die konkreten Bildschirm- und Layoutregeln werden im Verlauf der Entwicklung anhand der tatsaechlichen Spielszenen und Zielgeraete festgelegt und auf unterschiedlichen Aufloesungen getestet.
+
+### 4.3 Benutzeroberflaeche
+
+Die Benutzeroberflaeche muss sich flexibel an unterschiedliche Bildschirmgroessen und Seitenverhaeltnisse anpassen.
+
+Dabei sind insbesondere folgende Punkte zu beachten:
+
+- Verwendung geeigneter Container, Anker und Layoutmechanismen in Godot.
+- Bedienelemente muessen auf unterschiedlichen Bildschirmgroessen sinnvoll positioniert bleiben.
+- Texte und Symbole muessen lesbar bleiben.
+- Touch-Bedienelemente muessen auf Android ausreichend gross und gut erreichbar sein.
+- Die Benutzeroberflaeche darf durch abweichende Aufloesungen oder Seitenverhaeltnisse nicht unbrauchbar werden.
+
+## 5. Technische Grundsaetze
+
+Bei der Entwicklung gelten folgende uebergeordnete Grundsaetze:
+
+### 5.1 Plattformkompatibilitaet
+
+- Die vorgesehenen Zielplattformen sollen von Beginn an beruecksichtigt werden.
+- Android-Kompatibilitaet ist ein wichtiges Entwicklungsziel.
+- Unnoetig hohe Hardwareanforderungen sollen vermieden werden.
+- Aeltere Android-Geraete sollen im Rahmen der technischen Voraussetzungen beruecksichtigt werden.
+
+### 5.2 Stabilitaet und Wartbarkeit
+
+- Die Anwendung soll stabil und nachvollziehbar aufgebaut sein.
+- Technische Entscheidungen sollen langfristig wartbar bleiben.
+- Komplexitaet soll nur dort entstehen, wo sie fuer die gewuenschte Funktion erforderlich ist.
+
+### 5.3 Schrittweise Erweiterbarkeit
+
+- Das Projekt soll so aufgebaut sein, dass weitere Funktionen spaeter ergaenzt werden koennen.
+- Technische Grundlagen sollen Erweiterungen nicht unnoetig erschweren.
+- Die Entwicklung erfolgt schrittweise und die wesentlichen Funktionen werden im jeweiligen Entwicklungsstand getestet.

@@ -1,26 +1,26 @@
 # Godot 4 (GDScript) unter Linux mit JetBrains Rider einrichten
 
-Diese Anleitung beschreibt die Installation von Godot 4 als ZIP-Version und die Anbindung an JetBrains Rider über Toolbox.
+Diese Anleitung beschreibt die Installation von Godot 4 als ZIP-Version und die Anbindung an JetBrains Rider ueber Toolbox.
 
 Die Anleitung basiert auf der Entwicklungsumgebung unter Linux Mint 22.3.
 
 ## Voraussetzungen
 
 - Linux (aktuell Linux Mint 22.3)
-- JetBrains Rider, installiert über JetBrains Toolbox
+- JetBrains Rider, installiert ueber JetBrains Toolbox
 - Keine Flatpak-Version von Godot (siehe Hinweis unten)
 
 ## 1. Godot herunterladen
 
-1. Auf [godotengine.org](https://godotengine.org/download) die **Standard-Version** (ohne ".NET") für Linux als ZIP herunterladen.
+1. Auf [godotengine.org](https://godotengine.org/download) die **Standard-Version** (ohne ".NET") fuer Linux als ZIP herunterladen.
 2. Die Datei entpacken, z. B. nach `/home/DEIN_NUTZER/Apps/`.
-3. Die Datei ausführbar machen:
+3. Die Datei ausfuehrbar machen:
 
    ```bash
    chmod +x /home/DEIN_NUTZER/Apps/Godot_v4.*_linux.x86_64
    ```
 
-Die ausführbare Godot-Datei liegt auf dem aktuellen Entwicklungs-PC unter:
+Die ausfuehrbare Godot-Datei liegt auf dem aktuellen Entwicklungs-PC unter:
 
 ```text
 /home/gerit/Apps/Godot_v4.8-stable_linux.x86_64
@@ -32,17 +32,17 @@ Installierte Version:
 Godot 4.8.stable.official.6b1d9928d
 ```
 
-Godot wird derzeit direkt über diese Binärdatei gestartet. Die Befehle `godot` und `godot4` sind nicht im PATH verfügbar.
+Godot wird derzeit direkt ueber diese Binaerdatei gestartet. Die Befehle `godot` und `godot4` sind nicht im PATH verfuegbar.
 
 ## 2. Rider-Pfad ermitteln
 
-Rider über Toolbox startet über ein Skript. Prüfe, ob es vorhanden ist:
+Rider ueber Toolbox startet ueber ein Skript. Pruefe, ob es vorhanden ist:
 
 ```bash
 ls -l /home/DEIN_NUTZER/.local/share/JetBrains/Toolbox/scripts/
 ```
 
-Der Dateiname lautet `rider` (klein geschrieben). Vollständiger Pfad:
+Der Dateiname lautet `rider` (klein geschrieben). Vollstaendiger Pfad:
 
 ```text
 /home/DEIN_NUTZER/.local/share/JetBrains/Toolbox/scripts/rider
@@ -54,56 +54,58 @@ Teste den Start im Terminal:
 /home/DEIN_NUTZER/.local/share/JetBrains/Toolbox/scripts/rider
 ```
 
-Rider sollte sich öffnen.
+Rider sollte sich oeffnen.
 
 ## 3. Godot mit Rider verbinden
 
 1. Godot starten.
-2. Menü **Editor -> Editor-Einstellungen** öffnen.
-3. Unten links den Haken **Erweiterte Einstellungen** setzen. Ohne ihn fehlt das Feld "Ausführungspfad".
+2. Menue **Editor -> Editor-Einstellungen** oeffnen.
+3. Unten links den Haken **Erweiterte Einstellungen** setzen. Ohne ihn fehlt das Feld "Ausfuehrungspfad".
 4. Zu **Text-Editor -> Extern** navigieren.
 5. Folgende Werte eintragen:
 
    | Feld | Wert |
    |---|---|
    | Haken "Externen Editor nutzen" | Aktiviert |
-   | Ausführungspfad | `/home/DEIN_NUTZER/.local/share/JetBrains/Toolbox/scripts/rider` |
-   | Ausführungsparameter (Flags) | `{project} --line {line} {file}` |
+   | Ausfuehrungspfad | `/home/DEIN_NUTZER/.local/share/JetBrains/Toolbox/scripts/rider` |
+   | Ausfuehrungsparameter (Flags) | `{project} --line {line} {file}` |
 
-   Hinweis: Den vollständigen Pfad verwenden, nicht `~`. Godot löst die Tilde oft nicht auf.
+   Hinweis: Den vollstaendigen Pfad verwenden, nicht `~`. Godot loest die Tilde oft nicht auf.
 
-6. Godot komplett schließen und neu starten.
+6. Godot komplett schliessen und neu starten.
 
 ## 4. Testen
 
 1. Im Dateisystem-Dock (links unten) eine `.gd`-Datei anlegen: Rechtsklick auf `res://` -> **Neue Ressource...** -> **GDScript**.
 2. Doppelklick auf die Datei.
-3. Rider öffnet sich mit der Datei.
+3. Rider oeffnet sich mit der Datei.
 
-Beim ersten Öffnen eines Projekts fragt Rider, ob er dem Ordner vertrauen soll. Mit **Yes** bestätigen.
+Beim ersten Oeffnen eines Projekts fragt Rider, ob er dem Ordner vertrauen soll. Mit **Yes** bestaetigen.
 
 ## Hinweis: Flatpak-Version vermeiden
 
-Die Flatpak-Version von Godot (`org.godotengine.Godot`) läuft in einer Sandbox und kann Rider nicht starten. Falls sie installiert ist, entferne sie:
+Die Flatpak-Version von Godot (`org.godotengine.Godot`) laeuft in einer Sandbox und kann dadurch den Zugriff auf Rider erschweren. Falls sie installiert ist, kann sie entfernt werden:
 
 ```bash
 flatpak uninstall org.godotengine.Godot
 ```
 
-Prüfe mit `flatpak ps`, ob noch eine Instanz läuft, und beende sie vorher.
+Pruefe mit `flatpak ps`, ob noch eine Instanz laeuft, und beende sie vorher.
 
 ## Fehlerbehebung
 
-| Problem | Lösung |
+| Problem | Loesung |
 |---|---|
-| Godot öffnet den eigenen Editor | Haken "Externen Editor nutzen" prüfen, Pfad mit vollem Namen eintragen, Godot neu starten |
-| Feld "Ausführungspfad" fehlt | Haken "Erweiterte Einstellungen" setzen |
-| Rider startet nicht | Im Terminal den Starter-Befehl testen, Dateirechte mit `chmod +x` prüfen |
-| Datei heißt `Rider` statt `rider` | Linux unterscheidet Groß- und Kleinschreibung, Pfad korrigieren |
+| Godot oeffnet den eigenen Editor | Haken "Externen Editor nutzen" pruefen, Pfad mit vollem Namen eintragen, Godot neu starten |
+| Feld "Ausfuehrungspfad" fehlt | Haken "Erweiterte Einstellungen" setzen |
+| Rider startet nicht | Im Terminal den Starter-Befehl testen, Dateirechte mit `chmod +x` pruefen |
+| Datei heisst `Rider` statt `rider` | Linux unterscheidet Gross- und Kleinschreibung, Pfad korrigieren |
 
 ## 5. Android-Exportumgebung
 
-Die folgenden Angaben dokumentieren den eingerichteten und überprüften Stand der Android-Entwicklungsumgebung auf dem Entwicklungs-PC. Stand: 30.12.2026.
+Die folgenden Angaben dokumentieren den eingerichteten und ueberprueften Stand der Android-Entwicklungsumgebung auf dem Entwicklungs-PC.
+
+Stand: 30.12.2026.
 
 ### 5.1 Java Development Kit (JDK)
 
@@ -117,7 +119,7 @@ Installiert ist OpenJDK 21.
 | Compiler-Pfad | `/usr/bin/javac` |
 | JAVA_HOME | `/usr/lib/jvm/java-21-openjdk-amd64` |
 
-Godot 4.8 empfiehlt JDK 17. Höhere Versionen werden ebenfalls unterstützt. Die installierte Version OpenJDK 21 ist mit der verwendeten Godot-Version kompatibel. Ein Wechsel ist derzeit nicht erforderlich.
+Godot 4.8 empfiehlt JDK 17. Hoehere Versionen werden ebenfalls unterstuetzt. Die installierte Version OpenJDK 21 ist mit der verwendeten Godot-Version kompatibel. Ein Wechsel ist derzeit nicht erforderlich.
 
 ### 5.2 Android SDK
 
@@ -150,9 +152,9 @@ Die Android SDK Command-line Tools befinden sich unter anderem in:
 
 Dort ist auch `sdkmanager` vorhanden.
 
-Beim Aufruf von `sdkmanager --list_installed` erscheint ein Hinweis, dass das bisherige SDK-Manager-Kommando zugunsten der Android CLI abgelöst wird. Der Aufruf funktioniert jedoch weiterhin und die installierten Pakete werden korrekt angezeigt.
+Beim Aufruf von `sdkmanager --list_installed` erscheint ein Hinweis, dass das bisherige SDK-Manager-Kommando zugunsten der Android CLI abgeloest wird. Der Aufruf funktioniert jedoch weiterhin und die installierten Pakete werden korrekt angezeigt.
 
-Für die Platform Tools ist eine neuere Version verfügbar. Ein Update ist derzeit nicht erforderlich.
+Fuer die Platform Tools ist eine neuere Version verfuegbar. Ein Update ist derzeit nicht erforderlich.
 
 ### 5.3 Android Debug Bridge (ADB)
 
@@ -165,17 +167,17 @@ Auf dem Entwicklungs-PC sind zwei ADB-Installationen vorhanden.
 | Pfad | `/usr/bin/adb` | `/home/gerit/Android/Sdk/platform-tools/adb` |
 | Installationsquelle | Linux-Systempaket | Android SDK |
 
-Die System-ADB ist über den PATH erreichbar und wird bei der Eingabe von `adb` standardmäßig verwendet.
+Die System-ADB ist ueber den PATH erreichbar und wird bei der Eingabe von `adb` standardmaessig verwendet.
 
-Die SDK-eigene ADB ist zusätzlich vorhanden, wird derzeit aber nicht standardmäßig über den PATH aufgerufen.
+Die SDK-eigene ADB ist zusaetzlich vorhanden, wird derzeit aber nicht standardmaessig ueber den PATH aufgerufen.
 
-Die beiden Installationen bleiben unverändert bestehen. Eine Vereinheitlichung ist derzeit nicht vorgesehen.
+Die beiden Installationen bleiben unveraendert bestehen. Eine Vereinheitlichung ist derzeit nicht vorgesehen.
 
-Ein Samsung Galaxy S10 wurde bereits über ADB erkannt.
+Ein Samsung Galaxy S10 wurde bereits ueber ADB erkannt.
 
 ### 5.4 Debug-Keystore
 
-Ein Debug-Keystore ist bereits vorhanden und wurde überprüft.
+Ein Debug-Keystore ist bereits vorhanden und wurde ueberprueft.
 
 Pfad:
 
@@ -183,7 +185,7 @@ Pfad:
 /home/gerit/.local/share/Xamarin/Mono for Android/debug.keystore
 ```
 
-Der erwartete Eintrag `androiddebugkey` ist vorhanden. Das zugehörige Zertifikat ist bis 2056 gültig.
+Der erwartete Eintrag `androiddebugkey` ist vorhanden. Das zugehoerige Zertifikat ist bis 2056 gueltig.
 
 Das Keystore-Passwort wird nicht in dieser Anleitung dokumentiert.
 
@@ -224,49 +226,33 @@ Folgende Vorlagen sind vorhanden:
 - Linux- und Windows-Exportvorlagen
 - `icudt_godot.dat`
 
-Die Exportvorlagen sind für die installierte Godot-Version 4.8.stable vorhanden und passend eingerichtet.
+Die Exportvorlagen sind fuer die installierte Godot-Version 4.8.stable vorhanden und passend eingerichtet.
 
-Die Erstellung einer Android-APK wurde erfolgreich durchgeführt.
+Die Erstellung einer Android-APK wurde erfolgreich durchgefuehrt.
 
 ### 5.7 Godot-Verbindung mit Java und Android SDK
 
-Die Pfade wurden in Godot unter **Editor -> Editor-Einstellungen -> Exportieren -> Android** überprüft.
+Die Pfade wurden in Godot unter **Editor -> Editor-Einstellungen -> Exportieren -> Android** ueberprueft.
 
 | Einstellung | Wert |
 |---|---|
 | Java SDK Path | `/usr/lib/jvm/java-21-openjdk-amd64` |
 | Android SDK Path | `/home/gerit/Android/Sdk` |
 
-Beide Pfade sind korrekt und stimmen mit den installierten Werkzeugen überein.
+Beide Pfade sind korrekt und stimmen mit den installierten Werkzeugen ueberein.
 
-### 5.8 Bisheriger Android-Test und Fehlerdiagnose
+### 5.8 Bisherige Android-Tests
 
-Die erstellte Debug-APK wurde auf dem Samsung Galaxy S10 installiert.
+Die erstellte Debug-APK wurde erfolgreich auf folgenden Android-Geraeten installiert und gestartet.
 
-| Test | Ergebnis |
-|---|---|
-| Erstellung der Debug-APK | Erfolgreich |
-| Installation auf Galaxy S10 | Erfolgreich |
-| Start der App auf Galaxy S10 | Fehlgeschlagen; Ursache gefunden |
-| Test auf Galaxy S24 | Noch nicht durchgeführt |
+| Test | Galaxy S10 | Galaxy S24 |
+|---|---|---|
+| Installation der Debug-APK | Erfolgreich | Erfolgreich |
+| Start der App | Erfolgreich | Erfolgreich |
 
-Zur Untersuchung des fehlgeschlagenen Starts wurden die Android-Systemprotokolle mit `adb logcat` ausgelesen.
+Die Android-Entwicklungsumgebung und der grundlegende APK-Export wurden damit auf beiden Testgeraeten erfolgreich ueberprueft.
 
-Dabei wurde folgende Fehlermeldung festgestellt:
-
-```text
-Error: Can't run project: no main scene defined in the project.
-```
-
-Die anschließenden Meldungen zeigen, dass die Initialisierung der Godot-Engine deshalb abgebrochen wurde.
-
-Die Ursache ist somit eindeutig:
-
-Im Godot-Projekt ist noch keine Hauptszene festgelegt.
-
-Das Projekt befindet sich noch in einem frühen Entwicklungsstadium. Eine eigentliche Spielszene existiert bisher noch nicht. Die fehlende Hauptszene ist daher kein nachgewiesenes Android-Kompatibilitätsproblem.
-
-Die Erstellung und Festlegung der ersten Hauptszene erfolgt im Rahmen der eigentlichen Spielentwicklung.
+Der vorgesehene Testumfang fuer Android umfasst derzeit das Samsung Galaxy S10 und das Samsung Galaxy S24. Tests auf weiteren Geraeten oder mit anderen Android-Versionen sind aktuell nicht geplant. Bei konkretem Bedarf kann der Testumfang spaeter erweitert werden.
 
 ### 5.9 Android-Exportoptionen
 
@@ -282,7 +268,7 @@ Die folgenden Angaben dokumentieren die aktuell erfassten Einstellungen des Andr
 | Minifizierung | Deaktiviert |
 | Export With Debug | Aktiviert |
 
-Der Haken bei **Export With Debug** ist aktiviert. Es ist nicht abschließend geklärt, ob dies dem Godot-Standardwert entspricht oder von einer vorherigen Konfiguration übernommen wurde.
+Der Haken bei **Export With Debug** ist aktiviert. Es ist nicht abschliessend geklaert, ob dies dem Godot-Standardwert entspricht oder von einer vorherigen Konfiguration uebernommen wurde.
 
 #### Android-SDK-Anforderungen
 
@@ -291,16 +277,22 @@ Der Haken bei **Export With Debug** ist aktiviert. Es ist nicht abschließend ge
 | Minimum SDK | 24 |
 | Default / Ziel-SDK | 36 |
 
-Minimum SDK 24 entspricht Android 7.0. Der Ziel-SDK-Wert ist auf Default eingestellt und entspricht derzeit Version 36.
+Minimum SDK 24 entspricht Android 7.0.
 
-#### Unterstützte Architekturen
+Die durch die verwendete Gameengine bereits erzwungene, aber nicht durch Tests nachgewiesene Mindestanforderung an die Android-Version ist Android 7.0.
+
+Diese Angabe ist keine Garantie dafuer, dass das Spiel auf jedem Geraet mit Android 7.0 laeuft. Zusaetzlich muss das Geraet OpenGL ES 3.0 unterstuetzen. Die tatsaechliche Kompatibilitaet haengt auch von der vorhandenen Hardware und deren Grafikunterstuetzung ab.
+
+Der Ziel-SDK-Wert ist auf Default eingestellt und entspricht derzeit Version 36.
+
+#### Unterstuetzte Architekturen
 
 | Architektur | Einstellung |
 |---|---|
 | `arm64-v8a` | Aktiviert |
 | `armeabi-v7a` | Deaktiviert |
 
-Der Export ist derzeit ausschließlich für ARM64-Geräte konfiguriert.
+Der Export ist derzeit ausschliesslich fuer ARM64-Geraete konfiguriert.
 
 #### Berechtigungen und Anwendungssymbol
 
@@ -312,7 +304,7 @@ Der Export ist derzeit ausschließlich für ARM64-Geräte konfiguriert.
 
 #### Signierung
 
-Für Debug-Exporte wird der vorhandene Debug-Keystore verwendet.
+Fuer Debug-Exporte wird der vorhandene Debug-Keystore verwendet.
 
 | Einstellung | Wert |
 |---|---|
@@ -320,7 +312,7 @@ Für Debug-Exporte wird der vorhandene Debug-Keystore verwendet.
 | Debug-Nutzer / Alias | `androiddebugkey` |
 | Debug-Passwort | Nicht dokumentiert |
 
-Der Keystore stammt ursprünglich aus einem anderen Android-Projekt und wird für die Debug-Entwicklung von DinoManager wiederverwendet.
+Der Keystore stammt urspruenglich aus einem anderen Android-Projekt und wird fuer die Debug-Entwicklung von DinoManager wiederverwendet.
 
 #### Bildschirmdarstellung
 
@@ -330,21 +322,17 @@ Der Keystore stammt ursprünglich aus einem anderen Android-Projekt und wird fü
 | Immersive Mode | Aktiviert |
 | Edge to Edge | Deaktiviert |
 
-Der Immersive Mode blendet die Android-Systemleisten während der Ausführung aus. Edge to Edge ist derzeit nicht aktiviert.
+Der Immersive Mode blendet die Android-Systemleisten waehrend der Ausfuehrung aus. Edge to Edge ist derzeit nicht aktiviert.
 
 Hinweis: Die Option Immersive Mode wird im Android-Exportprofil erst angezeigt, wenn der Experten-Modus aktiviert ist.
 
-## 6. Für später
+## 6. Fuer spaeter
 
-Die Android-Entwicklungsumgebung und der APK-Export sind eingerichtet und überprüft.
+Die Android-Entwicklungsumgebung und der APK-Export sind eingerichtet und auf dem Galaxy S10 sowie dem Galaxy S24 erfolgreich ueberprueft.
 
-Folgende Punkte bleiben für die weitere Entwicklung relevant:
+Folgende Punkte bleiben fuer die weitere Entwicklung relevant:
 
-- Erste Hauptszene erstellen und in den Projekteinstellungen als Hauptszene festlegen.
-- Anschließend erneut eine Debug-APK exportieren und den App-Start auf dem Galaxy S10 testen.
-- Android-Export und App-Start auf dem Galaxy S24 testen.
-- Kompatibilität mit der festgelegten Android-Mindestversion überprüfen.
-- Eigenes Anwendungssymbol zu einem späteren Zeitpunkt einrichten.
+- Eigenes Anwendungssymbol zu einem spaeteren Zeitpunkt einrichten.
 - Vor einem Release eine geeignete Release-Signierung einrichten.
 
-Die technischen Voraussetzungen und die festgelegte Android-Mindestversion sind in `rahmenbedingungen.md` dokumentiert. Die noch offenen Arbeiten werden in `todo.md` festgehalten.
+Die technischen Voraussetzungen und die festgelegte Android-Mindestanforderung sind in `rahmenbedingungen.md` dokumentiert. Noch offene Entwicklungsarbeiten werden in `todo.md` festgehalten.

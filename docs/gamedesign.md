@@ -1,4 +1,5 @@
 
+
 # DinoManager - Gamedesign
 
 ## 1. Spielkonzept
@@ -14,7 +15,7 @@ Das Spiel ist offline spielbar und bietet Fortschritt waehrend des aktiven Spiel
 - Zielgruppe: junge Erwachsene.
 - Die Darstellung praehistorischer Tiere und Pflanzen orientiert sich an wissenschaftlich plausiblen Rekonstruktionen.
 - Tiere werden als Tiere dargestellt, nicht als vermenschlichte oder komoediantische Figuren.
-- Humor kommt gelegentlich in internen Mitteilungen, Personalnachrichten und Unternehmenskommunikation vor.
+- Humor kommt gelegentlich in internen Mitteilungen, Personalnachrichten und der Unternehmenskommunikation vor.
 - Der Humor ist trocken und richtet sich an menschliche Mitarbeiter oder organisatorische Ablaeufe.
 - Die Spielwelt und ihre Praesentation werden eigenstaendig entwickelt. Es werden keine erkennbaren Handlungs-, Design- oder Praesentationsmuster bekannter Dinosaurier-Franchises uebernommen.
 
@@ -31,14 +32,18 @@ Das Spiel ist offline spielbar und bietet Fortschritt waehrend des aktiven Spiel
 
 DinoManager soll auf Desktop-PCs und Android-Geraeten mit unterschiedlichen Bildschirmgroessen, Fenstergroessen und Seitenverhaeltnissen spielbar sein.
 
-- Auf Desktop-PCs soll das Spiel in einem grosszuegigen Fenster dargestellt werden. Die Fenster- und Bildschirmgroesse muss flexibel unterstuetzt werden.
+- Auf Desktop-PCs soll das Spiel in einem grosszuegigen Fenster dargestellt werden. Unterschiedliche Fenster- und Bildschirmgroessen muessen flexibel unterstuetzt werden.
 - Auf Android-Geraeten muss sich die Darstellung an die jeweils verfuegbare Bildschirmflaeche anpassen.
 - Die Benutzeroberflaeche soll auf unterschiedlichen Bildschirmgroessen sinnvoll angeordnet und bedienbar bleiben.
 - Auf groesseren Bildschirmen koennen mehr Informationen gleichzeitig angezeigt werden. Auf kleineren Bildschirmen duerfen Informationen kompakter angeordnet oder ueber zusaetzliche Menues erreichbar sein.
 - Die Parkuebersicht soll sich an die verfuegbare Bildschirmflaeche anpassen, ohne dass wichtige Inhalte abgeschnitten oder verzerrt werden.
 - Pixelgrafiken sollen moeglichst scharf und ohne Verzerrungen dargestellt werden.
 
-Eine feste interne Aufloesung wird nicht vorgeschrieben. Die konkreten Bildschirm- und Layoutregeln werden im Verlauf der Entwicklung anhand der tatsaechlichen Spielszenen und der Zielgeraete festgelegt.
+Die Entwicklung und die ersten Tests erfolgen mit einer Basisaufloesung von 1280 x 720. Diese Aufloesung dient als Ausgangspunkt fuer die Gestaltung und Entwicklung. Sie ist keine feste interne Aufloesung und keine Mindestanforderung fuer das fertige Spiel.
+
+Das fertige Spiel muss auf unterschiedlichen Bildschirmaufloesungen, Fenstergroessen und Seitenverhaeltnissen funktionieren. Die Darstellung und insbesondere die Benutzeroberflaeche muessen sich flexibel an die jeweils verfuegbare Bildschirmflaeche anpassen.
+
+Die konkreten Bildschirm- und Layoutregeln werden im Verlauf der Entwicklung anhand der tatsaechlichen Spielszenen und Zielgeraete festgelegt und auf unterschiedlichen Aufloesungen getestet.
 
 ## 4. Parkuebersicht und Gebaeude
 
@@ -74,6 +79,8 @@ Der grundlegende Spielfortschritt entsteht durch das Zusammenspiel aus:
 - weitere Forschungs- und Entwicklungsziele erreichen.
 
 Jede Tier- und Pflanzenart ist ein eigenes Forschungsprojekt. Mehrere Arten koennen gleichzeitig erforscht werden, wenn jeweils ein geeigneter Mitarbeiter fuer das Projekt verfuegbar ist.
+
+Jede Art besitzt individuelle Forschungsanforderungen. Die vollstaendigen Voraussetzungen einschliesslich Mitarbeiterqualifikation, Gebaeudeanforderungen, Forschungsdauer und Goldkosten sind in `arten.md` dokumentiert.
 
 Der Park waechst ueber zehn Ausbaustufen. Die zehnte Stufe stellt einen bedeutenden langfristigen Fortschritt dar.
 
@@ -138,4 +145,5 @@ Lange Zwischensequenzen und umfangreiche Dialoge sind nicht vorgesehen. Die Text
 - Spielstaende werden ueber Godots `user://`-Pfad gespeichert, damit die plattformgerechte Speicherung auf den jeweiligen Systemen erfolgt.
 - Das Projekt soll quelloffen auf GitHub veroeffentlicht werden.
 - Die Entwicklung soll ohne kostenpflichtige Werkzeuge oder Dienste moeglich sein.
+
 

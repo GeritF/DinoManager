@@ -1,3 +1,5 @@
+
+
 # DinoManager - ToDo
 
 Dieses Dokument enthaelt offene Entscheidungen, Implementierungsaufgaben und Balance-Tests. Bereits festgelegte Regeln werden nicht erneut als offene Designfragen behandelt.
@@ -13,15 +15,14 @@ Dieses Dokument enthaelt offene Entscheidungen, Implementierungsaufgaben und Bal
 - [x] Bereits versionierte Rider-Einstellungen aus dem Git-Index entfernen.
 - [x] Bereinigung der Rider-Einstellungen committen.
 - [x] Godot-Projektstruktur dokumentieren.
-- [ ] GDScript-Codekonventionen finalisieren und in `docs/CODEKONVENTIONEN.md` dokumentieren.
+- [x] GDScript-Codekonventionen in `docs/code_konventionen.md` dokumentieren.
 - [ ] Zweier-Einrueckung in Rider und Godot anhand der ersten GDScript-Dateien testen.
-- [ ] `.editorconfig` pruefen und vereinheitlichen.
-- [ ] `.editorconfig` an die festgelegten ASCII- und Formatierungsregeln anpassen.
+- [ ] `.editorconfig` pruefen und an die festgelegten ASCII- und Formatierungsregeln anpassen.
 - [ ] Pruefen, ob `.editorconfig` im Repository-Root liegen soll.
 - [ ] GitHub-Standard-README durch eine aussagekraeftige Projekt-README ersetzen.
 - [ ] Inhaltsstruktur und Inhalt der README festlegen.
-- [ ] Vorhandene Projektdokumente auf ASCII-Schreibweise umstellen.
-- [ ] Renderer Compatibility auf den vorgesehenen Zielgeraeten testen.
+- [ ] Vorhandene Projektdokumente auf ASCII-Schreibweise pruefen und gegebenenfalls anpassen.
+- [x] Renderer Compatibility auf den vorgesehenen Android-Testgeraeten ueberpruefen.
 - [x] `rahmenbedingungen.md` um den aktuellen Teststand (S24-Start, geaenderte Skalierung) ergaenzen.
 - [ ] `dino-manager/builds/` in die `.gitignore` eintragen (Projektdokumentation ist bereits in `projektstruktur.md` ergaenzt).
 - [ ] `test.gd` und `test.gd.uid` im Projektstamm entfernen, sobald das Projekt einen Grundstein hat.
@@ -54,7 +55,6 @@ Dieses Dokument enthaelt offene Entscheidungen, Implementierungsaufgaben und Bal
 - [x] Hauptszene erstellen und in den Projekteinstellungen als Hauptszene festlegen.
 - [x] Erneut eine Android-Debug-APK erstellen und den erfolgreichen App-Start auf dem Samsung Galaxy S10 ueberpruefen.
 - [x] Android-Export und App-Start auf dem Samsung Galaxy S24 testen.
-- [ ] Android-Mindestversion 7.0 und OpenGL-ES-3.0-Unterstuetzung bei Export und Tests beruecksichtigen.
 
 ### Weitere Plattformen und Grundfunktionen
 
@@ -65,18 +65,16 @@ Dieses Dokument enthaelt offene Entscheidungen, Implementierungsaufgaben und Bal
 
 ### Skalierung und Bildschirmdarstellung
 
-- [x] Godot-Projekt entsprechend der festgelegten Skalierungsstrategie konfigurieren (TD-002, ueberarbeitet):
+- [x] Godot-Projekt entsprechend der festgelegten Skalierungsstrategie konfigurieren (TD-002):
   - Stretch-Modus `canvas_items`
   - Aspect-Einstellung `expand`
   - Nearest-Filterung
   - Basisaufloesung 1280 x 720
-  - Ganzzahlige Skalierung entfaellt, da sie schwarze Raender erzeugt
-- [ ] Erste Spielszene mit unterschiedlichen Bildschirmgroessen und Seitenverhaeltnissen testen (bisher auf Samsung Galaxy S10 und S24 ohne schwarze Raender geprueft; weitere Formate offen).
+- [ ] Erste Spielszene mit unterschiedlichen Bildschirmgroessen und Seitenverhaeltnissen testen. Bisher wurde die Darstellung auf Samsung Galaxy S10 und S24 ohne schwarze Raender geprueft; weitere Formate sind offen.
 - [ ] Responsive UI auf Desktop und Android testen.
 - [ ] Lesbarkeit von Texten und Bedienbarkeit von UI-Elementen auf unterschiedlichen Bildschirmgroessen pruefen.
-- [ ] Schriftgroessen der Testszene auf weiteren Geraeten und Desktop pruefen (Begruessung aktuell Schriftgroesse 48).
+- [ ] Geeignete Schriftgroessen fuer unterschiedliche Bildschirmgroessen und Plattformen festlegen und testen.
 - [ ] Pruefen, ob die UI getrennt von der niedrig aufgeloesten Spielwelt dargestellt werden muss.
-- [ ] Geeignete interne Aufloesung anhand erster Prototypen festlegen.
 
 ### Debug-Export
 
@@ -96,18 +94,10 @@ Dieses Dokument enthaelt offene Entscheidungen, Implementierungsaufgaben und Bal
 
 ### Android-Kompatibilitaet
 
-- [ ] Installierte Android-Version des Samsung Galaxy S24 dokumentieren.
-- [ ] Installierte Android-Version des Samsung Galaxy S10 dokumentieren.
-- [ ] Genaue Hardwarevariante des Samsung Galaxy S10 dokumentieren.
-- [x] Samsung Galaxy S10 ueber ADB erkennen.
-- [x] Android-Debug-APK auf dem Samsung Galaxy S10 installieren.
-- [x] Ursache fuer den fehlgeschlagenen App-Start auf dem Samsung Galaxy S10 ermitteln: Es ist noch keine Hauptszene festgelegt.
-- [x] Hauptszene erstellen und festlegen.
-- [x] App-Start auf dem Samsung Galaxy S10 erfolgreich testen.
-- [x] Android-Export auf dem Samsung Galaxy S24 testen.
-- [x] App-Start auf dem Samsung Galaxy S24 erfolgreich testen.
+- [x] Installierte Android-Version des Samsung Galaxy S24 dokumentieren.
+- [x] Installierte Android-Version des Samsung Galaxy S10 dokumentieren.
+- [x] Genaue Hardwarevariante des Samsung Galaxy S10 dokumentieren.
 - [ ] Darstellung und Bedienbarkeit auf beiden Android-Testgeraeten pruefen.
-- [ ] Kompatibilitaet mit Android 7.0 und OpenGL ES 3.0 ueberpruefen.
 
 ## 2. Parkuebersicht und Gebaeude
 
@@ -143,7 +133,7 @@ Dieses Dokument enthaelt offene Entscheidungen, Implementierungsaufgaben und Bal
 - [ ] Einstellungskosten und moegliche Einstellungslimits balancieren.
 - [ ] Sicherstellen, dass spaetere Aenderungen an Personalbindungen bestehende Spielstaende nicht unspielbar machen.
 
-## 4. Krankheit und Prävention
+## 4. Krankheit und Praevention
 
 - [ ] Krankheitspruefung einmal pro Spielstunde implementieren.
 - [ ] Parkweite Grundwahrscheinlichkeit von 3 % implementieren.
@@ -154,12 +144,12 @@ Dieses Dokument enthaelt offene Entscheidungen, Implementierungsaufgaben und Bal
 - [ ] Anzeige "Krank" und ausgegraute Darstellung implementieren.
 - [ ] Arbeitspausen waehrend der Erkrankung umsetzen.
 - [ ] Forschungsunterbrechung bei Erkrankung des Forschers umsetzen.
-- [ ] Krankheitsprävention als Faehigkeit implementieren.
-- [ ] Formel fuer den Einfluss der Krankheitsprävention und des allgemeinen Mitarbeiterlevels festlegen.
+- [ ] Krankheits-Praevention als Faehigkeit implementieren.
+- [ ] Formel fuer den Einfluss der Krankheits-Praevention und des allgemeinen Mitarbeiterlevels festlegen.
 - [ ] Zielwert testen: 0,3 % parkweite Krankheitswahrscheinlichkeit bei maximal entwickelten Mitarbeitern der Pflegestation.
 - [ ] Krankheit und Personalbindung bei mehreren Gebaeuden gleichzeitig testen.
 
-## 5. Fähigkeiten und Erfahrung
+## 5. Faehigkeiten und Erfahrung
 
 - [ ] Faehigkeiten den Gebaeuden und Taetigkeiten zuordnen.
 - [ ] Freischaltung besonderer Faehigkeiten ueber das allgemeine Mitarbeiterlevel festlegen.
@@ -220,7 +210,7 @@ Dieses Dokument enthaelt offene Entscheidungen, Implementierungsaufgaben und Bal
 - [ ] Forschungssuebersicht und laufende Projekte darstellen.
 - [ ] Forschungswarteschlange als moegliche spaetere Erweiterung dokumentieren.
 
-## 9. Arten, Gehege und Treibhäuser
+## 9. Arten, Gehege und Treibhaeuser
 
 - [ ] Artenliste aus `arten.md` fachlich ueberpruefen.
 - [ ] Geologische Zuordnung der Tierarten ueberpruefen.
@@ -231,9 +221,8 @@ Dieses Dokument enthaelt offene Entscheidungen, Implementierungsaufgaben und Bal
 - [ ] Treibhauskapazitaeten festlegen.
 - [ ] Pflanzenpraeferenzen der Pflanzenfresser festlegen.
 - [ ] Mindestens drei geeignete Pflanzen pro Pflanzenfresserart als Planungsziel ueberpruefen.
-- [ ] Versorgungskapazitaet der Pflegestation fuer bis zu zwei Pflanzenfresser definieren und testen. Dabei handelt es sich um eine allgemeine Versorgungskapazitaet, nicht um zwei festgelegte Arten.
-- [ ] Klaeren, wie die Startversorgung der Pflegestation ohne vorherige Pflanzenforschung und ohne regulaeres Treibhaus funktioniert.
-- [ ] Die Startversorgung mit der Regel abstimmen, dass fuer die DNA-Freischaltung eines Pflanzenfressers zuvor dessen benoetigte Pflanzen erforscht und im passenden Treibhaus angebaut werden muessen.
+- [ ] Versorgungskapazitaet der Pflegestation fuer bis zu zwei beliebige Pflanzenfresser definieren und testen.
+- [ ] Eine langfristige Loesung fuer die Ausnahme des integrierten Treibhauses festlegen, sodass sie mit der allgemeinen Regel zur Pflanzenforschung und zum Anbau im passenden regulaeren Treibhaus vereinbar ist.
 - [ ] Sicherstellen, dass der Spieler zu Spielbeginn ohne Pflanzenforschung und regulaeres Treibhaus einen ersten Dinosaurier halten und Gaeste im Park empfangen kann.
 - [ ] Freischaltung der zehn Gehege und fuenf regulaeren Treibhaeuser anhand der Parkstufen testen.
 - [ ] Sicherstellen, dass Arten nicht vor Freischaltung ihrer passenden Unterbringung erforscht werden koennen.
@@ -247,9 +236,9 @@ Dieses Dokument enthaelt offene Entscheidungen, Implementierungsaufgaben und Bal
 - [ ] Erfolge fuer Mitarbeiterlevel definieren.
 - [ ] Erfolge fuer Besucherzahlen und Einnahmen definieren.
 - [ ] Pruefen, welche spaeteren Belohnungen oder Freischaltungen durch Erfolge sinnvoll waeren.
-- [ ] Fuer die erste Version keine spielmechanischen Belohnungen durch Erfolge voraussetzen.
+- [x] Fuer die erste Version keine spielmechanischen Belohnungen durch Erfolge voraussetzen.
 
-## 11. Benutzeroberfläche und Darstellung
+## 11. Benutzeroberflaeche und Darstellung
 
 - [ ] Parkuebersicht gestalten.
 - [ ] Gebaeudeverwaltung gestalten.
@@ -293,4 +282,6 @@ Dieses Dokument enthaelt offene Entscheidungen, Implementierungsaufgaben und Bal
 - [ ] Speichern und Laden implementieren.
 - [ ] Erste Offline-Berechnung implementieren.
 - [ ] Den vollstaendigen ersten Spielfortschritt vom Start bis zur Einstellung des zweiten Mitarbeiters testen.
-- [ ] Spielstart ohne erforschte Pflanzen und ohne regulaeres Treibhaus testen: Pflegestation versorgt bis zu zwei Pflanzenfresser, sodass der erste Dinosaurier gehalten und der Park fuer Gaeste geoeffnet werden kann.
+- [ ] Spielstart ohne erforschte Pflanzen und ohne regulaeres Treibhaus testen: Die Pflegestation versorgt Plateosaurus und eine weitere, vom Spieler frei waehlbare Pflanzenfresserart, sodass der erste Dinosaurier gehalten und der Park fuer Gaeste geoeffnet werden kann.
+
+

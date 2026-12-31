@@ -1,7 +1,14 @@
 
+
 # DinoManager - Spielmechaniken
 
 Dieses Dokument beschreibt die allgemeinen Spielregeln und Berechnungsmechaniken. Die konkreten Tier- und Pflanzenarten sowie ihre individuellen Forschungsanforderungen stehen ausschliesslich in `arten.md`.
+
+**Hinweis zur Dokumentstruktur und zu Balancingwerten:**
+
+Allgemeine Spielregeln und Balancingwerte fuer Bereiche, fuer die noch kein eigenes Fachdokument existiert, werden vorlaeufig in diesem Dokument gesammelt. Sobald eigene Dokumente fuer diese Bereiche angelegt werden, sollen die dazugehoerigen Detailwerte dorthin uebertragen werden.
+
+Die individuellen Forschungsanforderungen einzelner Tier- und Pflanzenarten sind davon ausgenommen. Sie gehoeren ausschliesslich in `arten.md`.
 
 ## 1. Zeit und Offline-Fortschritt
 
@@ -196,6 +203,8 @@ Sie schaltet mit hoeheren Stufen zusaetzliche Gehege und Treibhaeuser frei. Die 
 
 Die Ausbauvoraussetzungen und Kosten der Parkflaeche muessen separat festgelegt werden.
 
+Die Pflegestation besitzt ab Stufe 1 ein integriertes Treibhaus. Dieses kann Plateosaurus und eine weitere, noch nicht festgelegte Pflanzenfresserart versorgen. Die zweite Art ist vom Spieler frei wählbar und nicht an eine bestimmte Position in der Artenliste oder an einen bestimmten geologischen Zeitabschnitt gebunden. Dadurch können diese beiden Arten bereits gehalten werden, bevor das erste reguläre Treibhaus durch die Parkfläche freigeschaltet wird. Die genaueren Hintergründe dieser Ausnahme sind in `arten.md` beschrieben.
+
 ### 5.4 Gastronomie
 
 Die Gastronomie wird freigeschaltet, wenn Verwaltung, Pflegestation, Forschungsstation und Parkflaeche mindestens Stufe 2 erreicht haben.
@@ -360,7 +369,7 @@ Je nach Art koennen Voraussetzungen sein:
 - Forschungsdauer,
 - Goldkosten.
 
-Die konkreten Anforderungen jeder Art stehen in `arten.md`.
+Die konkreten Anforderungen jeder Art stehen in `arten.md`. Dieses Dokument ist die verbindliche Referenz fuer die individuellen Anforderungen der einzelnen Arten.
 
 ### 9.3 Zuordnung der Mitarbeiter
 
@@ -390,4 +399,5 @@ Die derzeit vorgesehene Reihenfolge:
 8. Erfahrungspunkte der Mitarbeiter aktualisieren.
 
 Die Reihenfolge ist im Prototyp zu pruefen. Aenderungen muessen fuer aktive und offline berechnete Spielzeit gleichermassen gelten.
+
 

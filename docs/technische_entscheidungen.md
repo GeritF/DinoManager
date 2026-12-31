@@ -73,7 +73,8 @@ Die zusaetzlichen Funktionen von Forward+ und Mobile bieten fuer den geplanten F
 
 - Grafische Funktionen sollen moeglichst rendererunabhaengig umgesetzt werden.
 - Es sollen keine unnoetigen Abhaengigkeiten von RenderingDevice oder Vulkan entstehen.
-- Die Darstellung und Performance muessen regelmaessig auf Android-Testgeraeten ueberprueft werden.
+- Die Darstellung und Performance werden im Rahmen der Entwicklung auf den festgelegten Android-Testgeraeten ueberprueft.
+- Die Tests erfolgen passend zu den jeweils entwickelten Funktionen und bei Bedarf auch zusammenhaengend zu einem spaeteren Entwicklungszeitpunkt.
 - Die Pixel-Art-Skalierung und das responsive UI werden unabhaengig von der Renderer-Entscheidung entwickelt.
 
 ### 7. Testgeraete
@@ -81,7 +82,7 @@ Die zusaetzlichen Funktionen von Forward+ und Mobile bieten fuer den geplanten F
 - Samsung Galaxy S10: Referenzgeraet fuer aeltere Android-Hardware.
 - Samsung Galaxy S24: Referenzgeraet fuer moderne Android-Hardware.
 
-Die tatsaechliche Kompatibilitaet muss durch regelmaessige Tests ueberprueft werden.
+Die konkreten Geraetedaten und die bisher durchgefuehrten Tests sind in `rahmenbedingungen.md` dokumentiert.
 
 ### 8. Voraussetzungen fuer eine Neubewertung
 
@@ -124,7 +125,11 @@ Fuer die Darstellung der Spielwelt wird folgende Skalierungsstrategie verwendet:
 - Nearest-Filterung als Standard-Texturfilter (`textures/canvas_textures/default_texture_filter=0`)
 - Basisaufloesung 1280 x 720 (`window/size/viewport_width` und `window/size/viewport_height`)
 
-Das Spiel laeuft immer im Vollbild. Das Fenster wird vollstaendig ausgefuellt, schwarze Raender treten nicht auf. Je nach Seitenverhaeltnis des Displays sieht der Spieler einen groesseren oder kleineren Ausschnitt der Spielflaeche und muss gegebenenfalls nach links, rechts, oben oder unten wischen, um weitere Bereiche zu erreichen.
+Die Entwicklung und die ersten Tests erfolgen mit einer Basisaufloesung von 1280 x 720. Diese Aufloesung dient als Ausgangspunkt fuer Gestaltung und Entwicklung. Sie ist keine feste interne Aufloesung und keine Mindestanforderung fuer das fertige Spiel.
+
+Das fertige Spiel muss auf unterschiedlichen Bildschirmaufloesungen, Fenstergroessen und Seitenverhaeltnissen funktionieren. Die Darstellung und insbesondere die Benutzeroberflaeche muessen sich flexibel an die jeweils verfuegbare Bildschirmflaeche anpassen.
+
+Das Spiel laeuft im Vollbild. Das Fenster wird vollstaendig ausgefuellt, schwarze Raender treten nicht auf. Je nach Seitenverhaeltnis des Displays sieht der Spieler einen groesseren oder kleineren Ausschnitt der Spielflaeche und muss gegebenenfalls nach links, rechts, oben oder unten wischen, um weitere Bereiche zu erreichen.
 
 Die Begruessung und der Hintergrund der Testszene fuellen die gesamte Flaeche aus. Die Benutzeroberflaeche wird responsiv mit Godot-Control-Nodes, Containern und Ankern aufgebaut.
 
@@ -176,7 +181,6 @@ Die Entscheidung wurde auf dem Samsung Galaxy S10 und dem Samsung Galaxy S24 mit
 ### 5. Noch offene Details
 
 - Bei nicht ganzzahliger Skalierung koennen Pixel minimal ungleichmaessig wirken. Dies muss bei der Pixel-Art-Darstellung spaeter gesondert geprueft und gegebenenfalls geloest werden.
-- Die Basisaufloesung 1280 x 720 gilt fuer die Testszene. Ob sie fuer das Spiel uebernommen wird, entscheidet sich anhand der ersten Spielprototypen.
 - Die konkrete Anordnung und Anpassung der UI fuer unterschiedliche Bildschirmformate muss anhand von Prototypen entwickelt werden.
 - Es muss praktisch ueberprueft werden, ob eine getrennte Darstellung von Spielwelt und UI erforderlich ist.
 
@@ -186,7 +190,7 @@ Die Entscheidung wurde auf dem Samsung Galaxy S10 und dem Samsung Galaxy S24 mit
 - Pixelgrafiken werden mit Nearest-Filterung dargestellt.
 - Schriftgroessen werden in den jeweiligen Szenen festgelegt und auf den Testgeraeten geprueft. Die Begruessung der Testszene verwendet eine Schriftgroesse von 48.
 - Die UI muss mit responsiven Layouts aufgebaut werden.
-- Die Darstellung muss auf unterschiedlichen Desktop- und Android-Bildschirmgroessen getestet werden.
+- Die Darstellung muss auf unterschiedlichen Bildschirmaufloesungen, Fenstergroessen und Seitenverhaeltnissen funktionieren und im Entwicklungsverlauf entsprechend getestet werden.
 
 ---
 
@@ -200,35 +204,41 @@ Die Entscheidung wurde auf dem Samsung Galaxy S10 und dem Samsung Galaxy S24 mit
 
 ### 1. Entscheidung
 
-Die festgelegte Mindestversion fuer Android ist Android 7.0.
+Die durch die verwendete Gameengine bereits erzwungene, aber nicht durch Tests nachgewiesene Mindestanforderung an die Android-Version ist Android 7.0.
+
+Diese Grenze ergibt sich aus den technischen Vorgaben der Engine beziehungsweise der Android-Exportkonfiguration. Sie stellt keine Garantie dar, dass DinoManager auf jedem Geraet mit Android 7.0 lauffaehig ist.
 
 ### 2. Begruendung
 
 DinoManager verwendet den Compatibility-Renderer von Godot 4.
 
-Fuer den Android-Einsatz dieses Renderers wird OpenGL ES 3.0 vorausgesetzt. Die vorgesehene Android-Mindestversion ist Android 7.0.
+Fuer den Android-Einsatz dieses Renderers wird OpenGL ES 3.0 vorausgesetzt. Die durch die Engine vorgegebene Android-Mindestversion ist Android 7.0.
 
-Damit soll eine moeglichst breite Kompatibilitaet mit Android-Geraeten erreicht werden.
+Damit wird eine moeglichst breite Kompatibilitaet mit Android-Geraeten angestrebt.
 
 ### 3. Voraussetzungen und Einschraenkungen
 
 - Das Geraet muss Android 7.0 oder neuer verwenden.
 - Das Geraet muss OpenGL ES 3.0 unterstuetzen.
 - Die Android-Version allein garantiert keine vollstaendige Kompatibilitaet.
-- Die tatsaechliche Unterstuetzung muss durch Exporte und Tests auf realen Geraeten ueberprueft werden.
+- Android 7.0 wurde nicht praktisch getestet. Ein entsprechendes Testgeraet ist nicht vorgesehen.
+- Die tatsaechliche Funktion wird auf den festgelegten Android-Testgeraeten ueberprueft.
 
 ### 4. Testgeraete
 
-- Samsung Galaxy S10: Referenzgeraet fuer aeltere Android-Hardware.
-- Samsung Galaxy S24: Referenzgeraet fuer moderne Android-Hardware.
+- Samsung Galaxy S10, Android 12: Referenzgeraet fuer aeltere Android-Hardware.
+- Samsung Galaxy S24, Android 17: Referenzgeraet fuer neuere Android-Hardware.
 
-Die installierten Android-Versionen und die genaue Hardwarevariante des Galaxy S10 muessen noch dokumentiert werden.
+Die detaillierten Geraetedaten und bisherigen Testergebnisse sind in `rahmenbedingungen.md` dokumentiert.
 
 ### 5. Auswirkungen auf die Entwicklung
 
-- Android 7.0 wird als Mindestversion fuer die Android-Zielplattform beruecksichtigt.
-- Android-Exporte und die Ausfuehrung auf realen Geraeten muessen fruehzeitig getestet werden.
-- Bei technischen Abhaengigkeiten ist auf die Unterstuetzung der festgelegten Mindestversion zu achten.
+- Android 7.0 bleibt die durch die Engine vorgegebene technische Mindestanforderung.
+- Die Android-Funktionalitaet wird auf dem Samsung Galaxy S10 und S24 getestet.
+- Bei technischen Abhaengigkeiten ist auf die Unterstuetzung der festgelegten Mindestanforderung zu achten.
+- Der Testumfang kann bei konkretem Bedarf spaeter erweitert werden. Weitere Geraete oder Android-Versionen sind derzeit nicht vorgesehen.
+
+Die Tests erfolgen passend zu den jeweils entwickelten Funktionen. Eine vollstaendige Auflistung aller nicht getesteten Geraete oder Android-Versionen wird nicht gefuehrt, da eine solche Liste beliebig erweiterbar waere und keinen angemessenen Informationsgewinn bietet.
 
 ---
 
@@ -244,7 +254,7 @@ Die installierten Android-Versionen und die genaue Hardwarevariante des Galaxy S
 
 In einer fruehen Entwicklungsphase soll eine einfache Funktion zum Exportieren von Debuginformationen implementiert werden.
 
-Der Export soll die Fehlersuche und die Analyse von Problemen auf unterschiedlichen Zielgeraeten erleichtern.
+Der Export soll die Fehlersuche und die Analyse von Problemen auf den vorgesehenen Zielplattformen erleichtern.
 
 ### 2. Vorgesehene Informationen
 
@@ -278,7 +288,7 @@ Diese Details werden bei der Implementierung festgelegt.
 
 ### 5. Auswirkungen auf die Entwicklung
 
-Die Funktion soll frueh genug verfuegbar sein, um waehrend der Entwicklung und bei Kompatibilitaetstests auf unterschiedlichen Geraeten aussagekraeftige Informationen sammeln zu koennen.
+Die Funktion soll frueh genug verfuegbar sein, um waehrend der Entwicklung und bei der Fehleranalyse auf den vorgesehenen Zielplattformen aussagekraeftige Informationen sammeln zu koennen.
 
 ---
 
