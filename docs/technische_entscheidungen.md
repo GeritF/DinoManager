@@ -181,14 +181,13 @@ Die Entscheidung wurde auf dem Samsung Galaxy S10 und dem Samsung Galaxy S24 mit
 ### 5. Noch offene Details
 
 - Bei nicht ganzzahliger Skalierung koennen Pixel minimal ungleichmaessig wirken. Dies muss bei der Pixel-Art-Darstellung spaeter gesondert geprueft und gegebenenfalls geloest werden.
-- Die konkrete Anordnung und Anpassung der UI fuer unterschiedliche Bildschirmformate muss anhand von Prototypen entwickelt werden.
-- Es muss praktisch ueberprueft werden, ob eine getrennte Darstellung von Spielwelt und UI erforderlich ist.
+- Die konkrete Anordnung und Anpassung der UI fuer unterschiedliche Bildschirmformate wird anhand von Prototypen weiterentwickelt. Den ersten Aufbau beschreibt TD-006.
 
 ### 6. Auswirkungen auf die Entwicklung
 
 - Die Godot-Skalierungskonfiguration ist in `project.godot` umgesetzt.
 - Pixelgrafiken werden mit Nearest-Filterung dargestellt.
-- Schriftgroessen werden in den jeweiligen Szenen festgelegt und auf den Testgeraeten geprueft. Die Begruessung der Testszene verwendet eine Schriftgroesse von 48.
+- Schriftgroessen werden in den jeweiligen Szenen festgelegt und auf den Testgeraeten geprueft. Die Begruessung der Testszene verwendet eine Schriftgroesse von 48. HUD, Meldungen und Gebaeudeansicht verwenden 28.
 - Die UI muss mit responsiven Layouts aufgebaut werden.
 - Die Darstellung muss auf unterschiedlichen Bildschirmaufloesungen, Fenstergroessen und Seitenverhaeltnissen funktionieren und im Entwicklungsverlauf entsprechend getestet werden.
 
@@ -340,3 +339,44 @@ Eine Aenderung der ADB-Konfiguration wird nur dann in Betracht gezogen, wenn:
 - Kompatibilitaetsprobleme zwischen den beiden Versionen auftreten,
 - die Android-Entwicklungswerkzeuge eine bestimmte ADB-Version voraussetzen,
 - oder die parallele Installation zu konkreten Problemen bei der Entwicklung fuehrt.
+
+---
+
+## TD-006: Aufbau der Benutzeroberflaeche
+
+**Status:** Beschlossen
+
+**Bereich:** Benutzeroberflaeche / Architektur
+
+**Engine:** Godot 4
+
+### 1. Entscheidung
+
+Die Benutzeroberflaeche ist von der Parkwelt getrennt und besteht aus eigenen Szenen mit jeweils einem `CanvasLayer`:
+
+| Szene | Ebene | Aufgabe |
+|---|---:|---|
+| `ui/hud.tscn` | 1 | Dauerhafte Anzeigen |
+| `ui/building_view.tscn` | 5 | Gebaeudeansicht |
+| `ui/message_overlay.tscn` | 10 | Spielmeldungen |
+
+Verwaltung, Pflegestation, Forschungsstation und Gastronomie verwenden eine gemeinsame Gebaeudeansicht. Welche Gebaeude eine Ansicht haben und welche Taetigkeiten sie anbieten, steht in den Gebaeudedaten. Die Parkflaeche verwendet diese Ansicht nicht.
+
+Die Spielregeln liegen ausserhalb der Oberflaeche (zum Beispiel in `staff_manager.gd`). Die Oberflaeche zeigt an und leitet Eingaben weiter. Ein Autoload wird vorerst nicht verwendet.
+
+### 2. Betrachtete Alternativen
+
+- Eine gemeinsame UI-Szene fuer HUD und Meldungen.
+- Eine eigene Ansicht je Gebaeude.
+
+### 3. Begruendung
+
+- Weitere Verwaltungsansichten lassen sich zwischen HUD und Meldungen einordnen; Meldungen bleiben oben.
+- Die Mitarbeiterverwaltung ist in allen vier Gebaeuden gleich. Eine gemeinsame Ansicht vermeidet doppelten Code.
+
+### 4. Auswirkungen auf die Entwicklung
+
+- Unter Android halten die drei Szenen ueber `safe_area_container.gd` Abstand zu Kameraaussparung und Systemleisten.
+- Die Gebaeudeansicht verdeckt das HUD.
+- Solange die Gebaeudeansicht geoeffnet ist, schliesst die Zurueck-Taste unter Android die Ansicht, statt das Spiel zu beenden.
+- Gebaeudespezifische Inhalte werden in einem eigenen Bereich der gemeinsamen Ansicht ergaenzt.

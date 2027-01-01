@@ -326,6 +326,25 @@ Der Immersive Mode blendet die Android-Systemleisten waehrend der Ausfuehrung au
 
 Hinweis: Die Option Immersive Mode wird im Android-Exportprofil erst angezeigt, wenn der Experten-Modus aktiviert ist.
 
+### 5.10 Fehlerbehebung: Daten fehlen in der exportierten App
+
+Laeuft eine Funktion beim Start aus Godot, fehlen aber in der APK Werte aus `.tres`-Dateien, kann der Export-Cache veraltet sein. Nach der Aenderung eines Skripts wird er nicht zwingend neu erzeugt.
+
+```bash
+cd /home/gerit/DEV/4_DinoManager/dino-manager
+rm -rf .godot/exported
+```
+
+Danach die APK neu exportieren und installieren.
+
+Bekannter Fall: Eine exportierte `PackedStringArray`-Variable mit dem Standardwert `[]` war in der APK leer (siehe `code_konventionen.md`, Abschnitt 4).
+
+Die Meldungen der App lassen sich bei angeschlossenem Geraet so ausgeben:
+
+```bash
+adb logcat -d -s godot
+```
+
 ## 6. Fuer spaeter
 
 Die Android-Entwicklungsumgebung und der APK-Export sind eingerichtet und auf dem Galaxy S10 sowie dem Galaxy S24 erfolgreich ueberprueft.

@@ -9,10 +9,18 @@ const PATH_COLOR: Color = Color(0.62, 0.62, 0.62)
 const ENTRANCE_COLOR: Color = Color(0.3, 0.2, 0.1)
 # Gelaende ueber die Welt hinaus, damit bei anderen Formaten keine Raender entstehen
 const GROUND_MARGIN: float = 2000.0
+const WELCOME_TEXT: String = "Willkommen im Park!"
+const WELCOME_DURATION: float = 5.0
+# Testwert; laut Spielmechanik startet das Spiel mit einem Mitarbeiter
+const START_EMPLOYEE_COUNT: int = 5
+
+var _staff: StaffManager = StaffManager.new()
 
 @onready var _camera: Camera2D = $Camera2D
 @onready var _buildings: Node2D = $Buildings
-@onready var _info_label: Label = $Hud/InfoLabel
+@onready var _hud: Hud = $Hud
+@onready var _building_view: BuildingView = $BuildingView
+@onready var _messages: MessageOverlay = $MessageOverlay
 
 
 func _ready() -> void:
@@ -20,6 +28,9 @@ func _ready() -> void:
   for child: Node in _buildings.get_children():
     var building: ParkBuilding = child as ParkBuilding
     building.building_selected.connect(_on_building_selected)
+  for index: int in START_EMPLOYEE_COUNT:
+    _staff.add_employee("Mitarbeiter %d" % (index + 1))
+  _messages.show_message(WELCOME_TEXT, MessageOverlay.MessageType.INFO, WELCOME_DURATION)
 
 
 func _draw() -> void:
@@ -40,4 +51,7 @@ func _cells_to_rect(cells: Rect2i) -> Rect2:
 
 
 func _on_building_selected(building: ParkBuilding) -> void:
-  _info_label.text = "%s: %s" % [building.name, building.get_status_text()]
+  _hud.set_info_text("%s: %s" % [building.get_title(), building.get_status_text()])
+  # Gesperrte Gebaeude haben noch keine Ansicht
+  if building.definition.has_building_view and not building.is_locked():
+    _building_view.open(building, _staff)

@@ -189,7 +189,7 @@ Unterbringung: Pflanzenfresser-Gehege Frueher Jura.
 | Forschungskosten | tbd Gold |
 | Weitere Voraussetzungen | tbd |
 
-### 2.3 Spaeterer Jura
+### 2.3 Spaeter Jura
 
 Unterbringung: Pflanzenfresser-Gehege Spaeter Jura.
 
@@ -511,7 +511,7 @@ Unterbringung: Fleischfresser-Gehege Frueher Jura.
 | Forschungskosten | tbd Gold |
 | Weitere Voraussetzungen | tbd |
 
-### 3.3 Spaeterer Jura
+### 3.3 Spaeter Jura
 
 Unterbringung: Fleischfresser-Gehege Spaeter Jura.
 
@@ -839,7 +839,7 @@ Freischaltung: Parkflaeche Stufe 3.
 | Forschungskosten | tbd Gold |
 | Weitere Voraussetzungen | tbd |
 
-### 4.3 Spaeterer Jura
+### 4.3 Spaeter Jura
 
 Regulaeres Treibhaus: Spaeter Jura.  
 Freischaltung: Parkflaeche Stufe 5.
@@ -1075,11 +1075,11 @@ Es ist kein regulaeres Treibhaus der Parkflaeche und zaehlt nicht zu den fuenf r
 
 **Festgelegte Startart:**
 
-Plateosaurus ist der erste Dinosaurier, dessen Forschung bereits bezahlt ist. Er ist damit zu Spielbeginn freigeschaltet und muss nur noch erforscht werden.
+Plateosaurus ist der erste Dinosaurier, dessen Forschung bereits bezahlt ist. Er muss nur noch erforscht werden und ist mit Abschluss dieser Forschung freigeschaltet.
 
 Daraus folgt: Plateosaurus ist verbindlich eine der beiden Pflanzenfresserarten, die durch das integrierte Treibhaus der Pflegestation versorgt werden koennen.
 
-Die zweite versorgbare Pflanzenfresserart ist noch nicht festgelegt. Sie ist nicht automatisch die zweite Art in der Artenliste und muss auch nicht zwingend aus demselben Zeitabschnitt stammen.
+Die zweite versorgbare Pflanzenfresserart waehlt die spielende Person frei (siehe `spielmechaniken.md`, Abschnitt 5.3). Sie ist nicht automatisch die zweite Art in der Artenliste und muss auch nicht zwingend aus demselben Zeitabschnitt stammen.
 
 **Abgrenzung zur regulaeren Pflanzenversorgung:**
 
@@ -1173,7 +1173,7 @@ Die Uebergangsversorgung ueber das integrierte Treibhaus der Pflegestation ist d
 - Konkrete Forschungsanforderungen fuer jede Tier- und Pflanzenart festlegen.
 - Forschungsdauer und Goldkosten pro Art festlegen.
 - Fuer jede Art festlegen, welche Mitarbeiterfaehigkeiten nicht erforderlich sind.
-- Die zweite Pflanzenfresserart festlegen, die neben Plateosaurus durch das integrierte Treibhaus der Pflegestation versorgt werden kann.
+- Festlegen, wie und wann die spielende Person die zweite Pflanzenfresserart waehlt, die neben Plateosaurus durch das integrierte Treibhaus versorgt wird.
 - Die Uebergangsversorgung ueber das integrierte Treibhaus mit der langfristigen Pflanzenversorgung ueber die regulaeren Treibhaeuser zusammenfuehren.
 - Entscheiden, ob und ab welcher Ausbaustufe das integrierte Treibhaus der Pflegestation wegfaellt oder seine Versorgungsfunktion anderweitig veraendert wird.
 - Festlegen, wie die Versorgung der bisher durch das integrierte Treibhaus versorgten Pflanzenfresser nach einer solchen Umstellung funktioniert.

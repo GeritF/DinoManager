@@ -19,7 +19,7 @@ Dieses Dokument enthaelt offene Entscheidungen, Implementierungsaufgaben und Bal
 - [ ] Pruefen, ob `.editorconfig` im Repository-Root liegen soll.
 - [ ] GitHub-Standard-README durch eine aussagekraeftige Projekt-README ersetzen.
 - [ ] Inhaltsstruktur und Inhalt der README festlegen.
-- [ ] Vorhandene Projektdokumente auf ASCII-Schreibweise pruefen und gegebenenfalls anpassen.
+- [x] Vorhandene Projektdokumente auf ASCII-Schreibweise pruefen und gegebenenfalls anpassen.
 - [x] Renderer Compatibility auf den vorgesehenen Android-Testgeraeten ueberpruefen.
 - [x] `rahmenbedingungen.md` um den aktuellen Teststand (S24-Start, geaenderte Skalierung) ergaenzen.
 - [ ] `dino-manager/builds/` in die `.gitignore` eintragen (Projektdokumentation ist bereits in `projektstruktur.md` ergaenzt).
@@ -69,10 +69,10 @@ Dieses Dokument enthaelt offene Entscheidungen, Implementierungsaufgaben und Bal
   - Nearest-Filterung
   - Basisaufloesung 1280 x 720
 - [ ] Erste Spielszene mit unterschiedlichen Bildschirmgroessen und Seitenverhaeltnissen testen. Bisher wurde die Darstellung auf Samsung Galaxy S10 und S24 ohne schwarze Raender geprueft; weitere Formate sind offen.
-- [ ] Responsive UI auf Desktop und Android testen.
+- [ ] Responsive UI auf Desktop und Android testen. (HUD, Meldungen und Gebaeudeansicht auf Linux und S10 geprueft; S24 offen.)
 - [ ] Lesbarkeit von Texten und Bedienbarkeit von UI-Elementen auf unterschiedlichen Bildschirmgroessen pruefen.
-- [ ] Geeignete Schriftgroessen fuer unterschiedliche Bildschirmgroessen und Plattformen festlegen und testen.
-- [ ] Pruefen, ob die UI getrennt von der niedrig aufgeloesten Spielwelt dargestellt werden muss.
+- [ ] Geeignete Schriftgroessen fuer unterschiedliche Bildschirmgroessen und Plattformen festlegen und testen. (Vorerst 28 in HUD, Meldungen und Gebaeudeansicht.)
+- [x] Pruefen, ob die UI getrennt von der niedrig aufgeloesten Spielwelt dargestellt werden muss. (Siehe TD-006.)
 
 ### Debug-Export
 
@@ -104,7 +104,11 @@ Dieses Dokument enthaelt offene Entscheidungen, Implementierungsaufgaben und Bal
 - [ ] Positionen und Darstellung der Gehege festlegen.
 - [x] Wege und freie Flaechen in die Parkuebersicht integrieren.
 - [x] Klickbare Gebaeudeoberflaechen implementieren.
-- [ ] Gebaeudeverwaltung mit Mitarbeiterliste und Taetigkeitsauswahl umsetzen.
+- [x] Gebaeudeverwaltung mit Mitarbeiterliste und Taetigkeitsauswahl umsetzen. (Grundversion; Taetigkeiten bisher nur in der Pflegestation.)
+- [ ] Taetigkeiten fuer Verwaltung und Gastronomie festlegen.
+- [ ] Gebaeudespezifischen Bereich der Gebaeudeansicht fuellen.
+- [ ] Ausbauschaltflaeche der Gebaeudeansicht anbinden.
+- [ ] Eigene Ansicht fuer die Parkflaeche erstellen.
 - [ ] Gebaeudestufen technisch auf zehn Stufen auslegen.
 - [ ] Sichtbare Vergroesserung bei Gebaeudestufe 2 und 10 gestalten.
 - [ ] Festlegen, welche weiteren Stufen sichtbare Erweiterungen erhalten.
@@ -116,27 +120,31 @@ Dieses Dokument enthaelt offene Entscheidungen, Implementierungsaufgaben und Bal
 
 ## 3. Mitarbeiterverwaltung
 
-- [ ] Mitarbeiterdatenmodell implementieren.
+- [x] Mitarbeiterdatenmodell implementieren. (Grundmodell: Name, Gebaeude, Taetigkeit.)
 - [ ] Allgemeines Mitarbeiterlevel implementieren.
 - [ ] Taetigkeitsbezogene Faehigkeiten implementieren.
 - [ ] Erfahrungspunkte und Levelaufstiege implementieren.
-- [ ] Taetigkeitsauswahl innerhalb eines Gebaeudes umsetzen.
+- [x] Taetigkeitsauswahl innerhalb eines Gebaeudes umsetzen.
 - [ ] Sicherstellen, dass nur die Faehigkeit der ausgewaehlten Taetigkeit Erfahrung erhaelt.
-- [ ] Mitarbeiterfreigabe implementieren.
-- [ ] Zuweisung zu einem neuen Gebaeude nach Freigabe implementieren.
-- [ ] Personalbindung pro Gebaeude implementieren.
-- [ ] Freigabe beliebiger Mitarbeiter ermoeglichen, solange die Personalbindung erfuellt bleibt.
+- [x] Mitarbeiterfreigabe implementieren.
+- [x] Zuweisung zu einem neuen Gebaeude nach Freigabe implementieren.
+- [x] Personalbindung pro Gebaeude implementieren. (Vorerst nur Stufe 1.)
+- [x] Freigabe beliebiger Mitarbeiter ermoeglichen, solange die Personalbindung erfuellt bleibt.
 - [ ] Kranke Mitarbeiter von Freigabe und Zuweisung ausschliessen.
 - [ ] Ausbaubedingung N + 2 gesunde Mitarbeiter beim Druecken der Ausbauschaltflaeche implementieren.
 - [ ] Nach erfolgreichem Ausbau die normale Personalbindung N anwenden.
 - [ ] Einstellungskosten und moegliche Einstellungslimits balancieren.
 - [ ] Sicherstellen, dass spaetere Aenderungen an Personalbindungen bestehende Spielstaende nicht unspielbar machen.
+- [ ] Personalbindungswerte je Gebaeude und Stufe festlegen. Auf Stufe 1 darf der erste Mitarbeiter nicht dauerhaft gebunden werden.
+- [ ] Testwerte ersetzen: 5 Mitarbeiter (`START_EMPLOYEE_COUNT`) und Personalbindung 3 in `care_station.tres`.
+- [ ] Festlegen, wer reinigt, wenn nach einem Ausbau weniger Mitarbeiter reinigen als die neue Personalbindung verlangt.
+- [ ] Testablage festlegen und Tests fuer die Regeln in `staff_manager.gd` anlegen.
 
 ## 4. Krankheit und Praevention
 
 - [ ] Krankheitspruefung einmal pro Spielstunde implementieren.
 - [ ] Parkweite Grundwahrscheinlichkeit von 3 % implementieren.
-- [ ] Geeignete Mitarbeiter anhand der Regel N + 3 gesunde Mitarbeiter im jeweiligen Gebaeude ermitteln.
+- [ ] Geeignete Mitarbeiter anhand der Regel N + 3 gesunde Mitarbeiter im jeweiligen Gebaeude ermitteln. (Gebundene Mitarbeiter ausschliessen.)
 - [ ] Einen Mitarbeiter gleichverteilt aus der geeigneten Liste auswaehlen.
 - [ ] Hoechstens eine Neuerkrankung pro Spielstundenpruefung zulassen.
 - [ ] Erkrankungsdauer von vier Spielstunden implementieren.
@@ -161,10 +169,10 @@ Dieses Dokument enthaelt offene Entscheidungen, Implementierungsaufgaben und Bal
 
 ## 6. Pflegestation und Sauberkeit
 
-- [ ] Automatische Reinigungsarbeit der Mitarbeiter implementieren, die fuer die Personalbindung der Pflegestation benoetigt werden.
+- [ ] Automatische Reinigungsarbeit der Mitarbeiter implementieren, die fuer die Personalbindung der Pflegestation benoetigt werden. (Zuteilung umgesetzt, Wirkung auf die Sauberkeit offen.)
 - [ ] Erfahrung fuer diese automatische Reinigungsarbeit vergeben.
-- [ ] Zusaetzlichen Mitarbeitern der Pflegestation frei waehlbare Taetigkeiten ermoeglichen.
-- [ ] Zusaetzliche Reinigungsarbeit als auswaehlbare Taetigkeit implementieren.
+- [x] Zusaetzlichen Mitarbeitern der Pflegestation frei waehlbare Taetigkeiten ermoeglichen.
+- [x] Zusaetzliche Reinigungsarbeit als auswaehlbare Taetigkeit implementieren.
 - [ ] Sauberkeitswert zwischen 0 % und 100 % implementieren.
 - [ ] Startwert 50 % setzen.
 - [ ] Kritischen Wert 5 % setzen.
@@ -260,6 +268,9 @@ Dieses Dokument enthaelt offene Entscheidungen, Implementierungsaufgaben und Bal
   - Umfangsorientierung: 5 Gebaeudetypen mit jeweils 10 unterschiedlichen Stufenabbildungen, insgesamt 50 Gebaeudeabbildungen
   - Auch die Parkflaeche benoetigt unterschiedliche Darstellungen fuer ihre Ausbaustufen
   - Konkrete Abmessungen, Gestaltungsdetails und technische Anforderungen sind noch offen
+- [ ] Inhalte und Gestaltung des HUD festlegen (Gold und Zeit sind Platzhalter).
+- [ ] Entscheiden, ob das Gold bei geoeffneter Gebaeudeansicht sichtbar bleibt.
+- [ ] Spielereignisse an das Meldungs-Overlay anbinden (bisher nur die Begruessung).
 
 ## 12. Offline-Fortschritt und Tests
 
@@ -276,8 +287,8 @@ Dieses Dokument enthaelt offene Entscheidungen, Implementierungsaufgaben und Bal
 
 - [x] Parkuebersicht mit den fuenf Gebaeudetypen als Platzhalter erstellen.
 - [x] Gebaeude anklickbar machen.
-- [ ] Mitarbeiter einstellen und zuweisen.
-- [ ] Personalbindung und Freigabe implementieren.
+- [ ] Mitarbeiter einstellen und zuweisen. (Zuweisen umgesetzt, Einstellen offen.)
+- [x] Personalbindung und Freigabe implementieren.
 - [ ] Erste Forschung implementieren.
 - [ ] Plateosaurus als erste freischaltbare Art einbinden.
 - [ ] Verwaltung und Besuchereintritt implementieren.

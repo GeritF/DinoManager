@@ -53,15 +53,16 @@ Die spielende Person waehlt fuer jeden Mitarbeiter innerhalb seines Gebaeudes ei
 - Erfahrungspunkte erhaelt er ausschliesslich fuer die Faehigkeit, die zu dieser Taetigkeit gehoert.
 - Es gibt keine automatische Aufgabenrotation.
 - Das Spiel waehlt nicht selbststaendig anhand des Spielzustands eine Taetigkeit fuer den Mitarbeiter aus.
+- Ausnahme mit Vorrang: Die Personalbindung der Pflegestation wird automatisch mit der Taetigkeit Reinigung erfuellt (Abschnitt 6.1).
 - Nach Abschluss einer Forschung bleibt der Mitarbeiter in der Forschungsstation. Er beginnt nicht automatisch ein neues Projekt.
 
 ### 2.3 Personalbindung
 
 Jedes Gebaeude mit Personal besitzt eine Personalbindung. Sie gibt an, wie viele gesunde Mitarbeiter mindestens diesem Gebaeude zugewiesen sein muessen.
 
-- Mitarbeiter, die zur Erfuellung der Personalbindung benoetigt werden, koennen nicht freigegeben werden.
+- Mitarbeiter, die zur Erfuellung der Personalbindung benoetigt werden, koennen nicht freigegeben werden und nicht erkranken.
 - Sind mehr gesunde Mitarbeiter zugewiesen als die Personalbindung verlangt, kann ein beliebiger gesunder Mitarbeiter freigegeben werden.
-- Die Personalbindung ist eine reine Mindestanzahl. Es werden keine bestimmten Personen individuell gebunden.
+- Die Personalbindung ist eine reine Mindestanzahl. Es werden keine bestimmten Personen individuell gebunden. In der Pflegestation richtet sich die Bindung nach der Zahl der reinigenden Mitarbeiter (Abschnitt 6.1).
 - Kranke Mitarbeiter zaehlen nicht zur Erfuellung der Personalbindung.
 
 ### 2.4 Gebaeudeausbau und Personalbindung
@@ -97,6 +98,8 @@ Die Krankheitspruefung findet einmal pro vollstaendiger Spielstunde statt, also 
 Wenn die Krankheitspruefung eine Erkrankung ausloest, wird eine Liste geeigneter Mitarbeiter erstellt.
 
 Ein Mitarbeiter kommt in diese Liste, wenn in seinem Gebaeude mindestens **N + 3 gesunde Mitarbeiter** zugewiesen sind. N ist die Personalbindung des Gebaeudes.
+
+Mitarbeiter, die zur Erfuellung der Personalbindung benoetigt werden, kommen nicht in die Liste. Das betrifft die reinigenden Mitarbeiter der Pflegestation, wenn dort hoechstens N reinigen (Abschnitt 6.1).
 
 Aus dieser Liste wird ein Mitarbeiter zufaellig ausgewaehlt. Alle Mitarbeiter auf der Liste haben dieselbe Auswahlwahrscheinlichkeit. Ist die Liste leer, erkrankt bei dieser Pruefung niemand.
 
@@ -203,7 +206,7 @@ Sie schaltet mit hoeheren Stufen zusaetzliche Gehege und Treibhaeuser frei. Die 
 
 Die Ausbauvoraussetzungen und Kosten der Parkflaeche muessen separat festgelegt werden.
 
-Die Pflegestation besitzt ab Stufe 1 ein integriertes Treibhaus. Dieses kann Plateosaurus und eine weitere, noch nicht festgelegte Pflanzenfresserart versorgen. Die zweite Art ist vom Spieler frei wählbar und nicht an eine bestimmte Position in der Artenliste oder an einen bestimmten geologischen Zeitabschnitt gebunden. Dadurch können diese beiden Arten bereits gehalten werden, bevor das erste reguläre Treibhaus durch die Parkfläche freigeschaltet wird. Die genaueren Hintergründe dieser Ausnahme sind in `arten.md` beschrieben.
+Die Pflegestation besitzt ab Stufe 1 ein integriertes Treibhaus. Dieses kann Plateosaurus und eine weitere, noch nicht festgelegte Pflanzenfresserart versorgen. Die zweite Art ist vom Spieler frei waehlbar und nicht an eine bestimmte Position in der Artenliste oder an einen bestimmten geologischen Zeitabschnitt gebunden. Dadurch koennen diese beiden Arten bereits gehalten werden, bevor das erste regulaere Treibhaus durch die Parkflaeche freigeschaltet wird. Die genaueren Hintergruende dieser Ausnahme sind in `arten.md` beschrieben.
 
 ### 5.4 Gastronomie
 
@@ -219,17 +222,25 @@ Die Faehigkeiten der Gastronomie-Mitarbeiter wirken sich auf die Hoehe des Eintr
 
 Die Pflegestation ist fuer die Sauberkeit des Parks und weitere Pflegeaufgaben zustaendig.
 
-Die Mitarbeiter, die zur Erfuellung der Personalbindung der Pflegestation benoetigt werden, arbeiten automatisch an der Parkreinigung.
+Die Mitarbeiter, die zur Erfuellung der Personalbindung der Pflegestation benoetigt werden, arbeiten automatisch an der Parkreinigung. Diese Regel hat Vorrang vor der freien Taetigkeitswahl aus Abschnitt 2.2.
 
-Diese Mitarbeiter erhalten Erfahrung fuer die Faehigkeit Sauberkeit.
+Die Personalbindung N wird durch die Zahl der reinigenden Mitarbeiter erfuellt, nicht durch bestimmte Personen:
+
+- Wird ein Mitarbeiter der Pflegestation zugewiesen, waehrend weniger als N Mitarbeiter reinigen, erhaelt er automatisch die Taetigkeit Reinigung.
+- Reinigen hoechstens N Mitarbeiter, sind diese gebunden: Ihre Taetigkeit kann weder entfernt noch getauscht werden, sie koennen nicht freigegeben werden und nicht erkranken.
+- Reinigen mehr als N Mitarbeiter, kann jeder von ihnen die Taetigkeit wechseln oder freigegeben werden, solange danach mindestens N reinigen.
+
+Beispiel bei N = 3: Wird einer vierten Person die Taetigkeit Reinigung zugewiesen, kann eine der anderen auf Botanik wechseln. Reinigen wieder nur drei, sind diese drei gebunden.
+
+Reinigende Mitarbeiter erhalten Erfahrung fuer die Faehigkeit Sauberkeit.
 
 ### 6.2 Zusaetzliche Mitarbeiter
 
-Mitarbeiter, die ueber die Personalbindung hinaus der Pflegestation zugewiesen sind, koennen durch die spielende Person anderen Taetigkeiten zugeteilt werden.
+Mitarbeiter, die ueber die Personalbindung hinaus der Pflegestation zugewiesen sind, haben zunaechst keine Taetigkeit. Die spielende Person teilt ihnen eine Taetigkeit zu.
 
 Moegliche Taetigkeiten sind:
 
-- zusaetzliche Parkreinigung,
+- Reinigung (zusaetzlich zur Personalbindung),
 - Tiergesundheit,
 - Botanik,
 - Krankheitspraevention.

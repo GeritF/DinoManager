@@ -7,6 +7,9 @@
 [ext_resource type="Resource" path="res://resources/buildings/research_station.tres" id="d2"]
 [ext_resource type="Resource" path="res://resources/buildings/park_area.tres" id="d3"]
 [ext_resource type="Resource" path="res://resources/buildings/gastronomy.tres" id="d4"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/building_view.tscn" id="view"]
+[ext_resource type="PackedScene" path="res://scenes/ui/message_overlay.tscn" id="msg"]
 
 [node name="ParkOverview" type="Node2D"]
 script = ExtResource("1")
@@ -30,16 +33,8 @@ definition = ExtResource("d3")
 [node name="Gastronomie" parent="Buildings" instance=ExtResource("2")]
 definition = ExtResource("d4")
 
-[node name="Hud" type="CanvasLayer" parent="."]
+[node name="Hud" parent="." instance=ExtResource("hud")]
 
-[node name="InfoLabel" type="Label" parent="Hud"]
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 16.0
-offset_top = -56.0
-offset_right = 600.0
-offset_bottom = -16.0
-grow_vertical = 0
-theme_override_font_sizes/font_size = 24
-text = "Gebaeude antippen"
+[node name="BuildingView" parent="." instance=ExtResource("view")]
+
+[node name="MessageOverlay" parent="." instance=ExtResource("msg")]

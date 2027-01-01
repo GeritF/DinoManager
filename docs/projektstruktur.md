@@ -1,6 +1,6 @@
 # Projektstruktur - DinoManager
 
-Dieses Dokument beschreibt die Verzeichnisorganisation des Godot-Projekts DinoManager. Es legt fest, welche Aufgaben die vorhandenen Verzeichnisse haben und wo neue Dateien abgelegt werden. Die Beschreibung bezieht sich auf die am 30.12.2026 vorliegende Projektstruktur.
+Dieses Dokument beschreibt die Verzeichnisorganisation des Godot-Projekts DinoManager. Es legt fest, welche Aufgaben die vorhandenen Verzeichnisse haben und wo neue Dateien abgelegt werden. Die Beschreibung bezieht sich auf die am 01.01.2027 vorliegende Projektstruktur.
 
 ## 1. Aufbau des Repositorys
 
@@ -72,9 +72,14 @@ Vorhandene Unterverzeichnisse:
 - `park/`: Szenen fuer Parkbereiche und deren Darstellung.
 - `ui/`: Szenen fuer Benutzeroberflaechen und Bedienelemente.
 
-Aktuell vorhandene Szene:
+Aktuell vorhandene Szenen:
 
-- `main/main.tscn`: Hauptszene des Projekts. Sie zeigt eine Testansicht mit gruenem Hintergrund und einer zentrierten Begruessung. Sie ist in `project.godot` als Hauptszene eingetragen (`run/main_scene`). Der Aufbau besteht aus einem Vollbild-Control mit einem Hintergrund-ColorRect und einem zentrierten Label. Die Szene enthaelt kein eigenes Skript.
+- `park/park_overview.tscn`: Parkuebersicht und Hauptszene des Projekts (in `project.godot` als `run/main_scene` eingetragen). Sie bindet die Gebaeude und die UI-Szenen ein.
+- `buildings/park_building.tscn`: Anklickbarer Platzhalter fuer ein Gebaeude.
+- `ui/hud.tscn`: Statusfeld und Infofeld.
+- `ui/building_view.tscn`: Gemeinsame Gebaeudeansicht.
+- `ui/message_overlay.tscn`: Einblendung von Spielmeldungen.
+- `main/main.tscn`: Fruehere Testszene mit gruenem Hintergrund und zentrierter Begruessung. Sie enthaelt kein eigenes Skript und ist nicht mehr die Hauptszene.
 
 Neue Szenen werden nach ihrem fachlichen Bereich abgelegt. Szenen, die den Spielstart oder den uebergeordneten Szenenaufbau bilden, gehoeren nach `main/`.
 
@@ -93,6 +98,16 @@ Vorhandene Unterverzeichnisse:
 - `park/`: Logik fuer Parkverwaltung und Parksysteme.
 - `research/`: Forschungs- und Freischaltungslogik.
 - `ui/`: Steuerungslogik fuer Benutzeroberflaechen.
+
+Aktuell vorhandene Skripte:
+
+- `buildings/building_definition.gd`: Datenklasse eines Gebaeudes.
+- `buildings/park_building.gd`: Darstellung und Klick eines Gebaeudes.
+- `employees/employee.gd`: Daten eines Mitarbeiters.
+- `employees/staff_manager.gd`: Regeln fuer Zuweisung, Freigabe, Taetigkeiten und Personalbindung.
+- `park/park_overview.gd`: Parkuebersicht; verbindet Gebaeude, Mitarbeiter und Oberflaeche.
+- `ui/hud.gd`, `ui/building_view.gd`, `ui/message_overlay.gd`: Steuerung der jeweiligen UI-Szenen.
+- `ui/safe_area_container.gd`: Randabstaende einschliesslich Kameraaussparung unter Android.
 
 Neue Skripte werden nach ihrer fachlichen Verantwortung abgelegt. Ein Skript wird nicht allein deshalb in `ui/` abgelegt, weil es von einer Benutzeroberflaeche aus aufgerufen wird: Entscheidend ist seine eigentliche Verantwortung.
 
@@ -164,6 +179,7 @@ Derzeit liegt im Projektstamm die temporaere Datei `test.gd` mit der zugehoerige
 - `rahmenbedingungen.md` beschreibt technische Voraussetzungen und Zielplattformen.
 - `technische_entscheidungen.md` dokumentiert begruendete technische Entscheidungen.
 - `code_konventionen.md` beschreibt Formatierung, Benennung und allgemeine Architekturregeln.
+- `parkuebersicht_layout.md` beschreibt das Layout der Parkuebersicht.
 - `projektstruktur.md` beschreibt die Verzeichnisse und die Ablage von Dateien.
 - `installationsanleitung.md` beschreibt Einrichtung und Start des Projekts.
 

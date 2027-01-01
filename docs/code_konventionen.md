@@ -10,6 +10,7 @@ Diese Regeln gelten fuer den Quellcode und die technische Dokumentation des Proj
 - Quelltexte, Kommentare und technische Dokumentation verwenden ausschliesslich ASCII-Zeichen.
 - Umlaute werden in technischen Inhalten ausgeschrieben: ae, oe, ue, ss.
 - Sichtbare Texte innerhalb des Spiels verwenden die korrekte deutsche Rechtschreibung einschliesslich Umlauten und des Zeichens fuer scharfes S.
+- Das gilt auch fuer diese Texte in Skripten, Szenen und Ressourcen; dort sind Umlaute und scharfes S in den betreffenden Zeichenketten erlaubt.
 - Dateien werden als UTF-8 ohne BOM gespeichert.
 - Zeilenenden sind LF.
 - Jede Datei endet mit einem Zeilenumbruch.
@@ -44,6 +45,7 @@ Private Variablen und Funktionen beginnen mit einem Unterstrich.
 - Funktionen sollen nach Moeglichkeit einen expliziten Rueckgabetyp besitzen.
 - Godot-Callbacks wie `_ready()` und `_process()` behalten ihre vorgeschriebenen Namen.
 - Strings verwenden bevorzugt doppelte Anfuehrungszeichen.
+- Exportierte Packed-Array-Variablen erhalten als Standardwert den passenden Konstruktor, z. B. `PackedStringArray()`, nicht `[]`. Sonst koennen die Werte beim Export verloren gehen.
 - Bedingungen und Schleifen werden durch Einrueckung strukturiert.
 - Lange Ausdruecke werden lesbar auf mehrere Zeilen verteilt.
 - Die Reihenfolge von Deklarationen orientiert sich am offiziellen Godot-Styleguide.

@@ -173,9 +173,17 @@ Folgende Tests wurden bereits erfolgreich durchgefuehrt:
 | Vollbilddarstellung ohne schwarze Balken | erfolgreich | erfolgreich |
 | Lesbarkeit der Begruessungsanzeige | erfolgreich | erfolgreich |
 
-Bei den bisherigen Tests wurde eine einfache Testszenenanzeige mit grünem Hintergrund und Begruessungstext verwendet.
+Bei den bisherigen Tests wurde eine einfache Testszenenanzeige mit gruenem Hintergrund und Begruessungstext verwendet.
 
-Beim ersten Start auf dem Galaxy S10 trat zunaechst ein Fehler auf, weil keine Hauptszene festgelegt war. Nach dem Eintragen von `res://scenes/main/main.tscn` als Hauptszene konnte die App erfolgreich gestartet werden.
+Beim ersten Start auf dem Galaxy S10 trat zunaechst ein Fehler auf, weil keine Hauptszene festgelegt war. Nach dem Eintragen von `res://scenes/main/main.tscn` als Hauptszene konnte die App erfolgreich gestartet werden. Inzwischen ist `res://scenes/park/park_overview.tscn` die Hauptszene.
+
+Stand 01.01.2027 wurden zusaetzlich folgende Tests erfolgreich durchgefuehrt (Linux: Start aus Godot):
+
+| Test | Linux | Galaxy S10 |
+|---|---|---|
+| HUD und Begruessungsmeldung | erfolgreich | erfolgreich |
+| Gebaeudeansicht oeffnen | erfolgreich | erfolgreich |
+| Taetigkeitsauswahl in der Pflegestation | erfolgreich | erfolgreich |
 
 Die Android-Exportumgebung gilt als eingerichtet. APK-Erstellung, Installation und Start wurden auf beiden genannten Geraeten erfolgreich durchgefuehrt.
 

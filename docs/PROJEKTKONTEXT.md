@@ -50,6 +50,7 @@ Die Projektinformationen sind auf mehrere Dokumente verteilt. Jedes Dokument hat
 | `PROJEKTKONTEXT.md` | Allgemeine Projektinformationen und Zusammenarbeit mit der KI |
 | `gamedesign.md` | Spielidee, Zielgruppe, Spielwelt, Grafik und grundlegender Spielaufbau |
 | `spielmechaniken.md` | Allgemeine Spielregeln und konkrete Spielmechaniken |
+| `parkuebersicht_layout.md` | Layout der Parkuebersicht und seine Begruendung |
 | `arten.md` | Tier- und Pflanzenarten sowie ihre Forschungs- und Freischaltungsabhaengigkeiten |
 | `todo.md` | Offene Entscheidungen, geplante Arbeiten und notwendige Tests |
 | `rahmenbedingungen.md` | Technische Voraussetzungen, Entwicklungsumgebung, Hardware und Zielplattformen |

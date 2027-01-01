@@ -11,8 +11,17 @@ eigentliche Ziel und noch keine vollstaendige Bauplanung.
 Die Parkuebersicht wird als Welt mit Kamera umgesetzt. Mit `canvas_items` und `expand`
 variiert die sichtbare Flaeche je nach Seitenverhaeltnis. Gebaeude stehen deshalb an festen
 Positionen in der Welt, die Kamera zeigt den Ausschnitt. Die Benutzeroberflaeche liegt
-getrennt in einem CanvasLayer. Die aktuelle Welt (1280 x 704) passt in die Basisaufloesung;
+getrennt in eigenen CanvasLayern (technische_entscheidungen.md, TD-006).
+Die aktuelle Welt (1280 x 704) passt in die Basisaufloesung;
 Wischen wird erst bei groesserer Welt oder Zoom benoetigt.
+
+## Lage der Oberflaeche
+
+- Statusfeld oben links, Infofeld unten links, Meldungen unten rechts.
+- Es gibt keine durchgehende Leiste am oberen Rand, weil die Parkflaeche auf Stufe 10 bis dorthin
+  reicht.
+- Mehrere Meldungen koennen kurzzeitig einen Teil der Gastronomie verdecken. Klicks auf Gebaeude
+  bleiben dabei moeglich.
 
 ## Raster
 

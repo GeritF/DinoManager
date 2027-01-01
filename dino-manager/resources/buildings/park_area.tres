@@ -4,7 +4,8 @@
 
 [resource]
 script = ExtResource("1")
-display_name = "Parkflaeche"
+display_name = "Parkfläche"
 start_level = 1
 cell_rect = Rect2i(9, 2, 12, 8)
 color = Color(0.2, 0.45, 0.25, 1)
+has_building_view = false

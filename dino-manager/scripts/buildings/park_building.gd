@@ -26,6 +26,11 @@ func is_locked() -> bool:
   return level == 0
 
 
+func get_title() -> String:
+  # Trennungen der Gebaeudebeschriftung ("Pflege-\nstation") entfernen
+  return definition.display_name.replace("-\n", "")
+
+
 func get_status_text() -> String:
   return "Gesperrt" if is_locked() else "Stufe %d" % level
 
